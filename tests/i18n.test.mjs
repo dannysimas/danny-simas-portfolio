@@ -212,6 +212,16 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(menu.querySelector('.menu-art img[data-preview="photo-mode-consulting"]').getAttribute('src'), '/wallpapers/assets/ab910a0aabc133fb08-preview.jpg');
   });
 
+  test(`${lang}: the homepage links to consulting directly after collaborations`, () => {
+    const {document} = pageContext('index.html', lang, {storageBlocked: true});
+    const section = document.querySelector('#collabs + #for-studios');
+    assert.equal(section.nextElementSibling.id, 'recognition');
+    const link = section.querySelector('a');
+    assert.equal(link.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}`);
+    assert.equal(link.textContent, lang === 'pt-BR' ? 'Conheça a consultoria' : 'Explore consulting');
+    assert.equal(section.querySelector('h2').textContent, lang === 'pt-BR' ? 'APERFEIÇOE O MODO FOTO.' : 'BUILD A BETTER PHOTO MODE.');
+  });
+
   test(`${lang}: studio and contact links keep the selected language without storage`, () => {
     const options = {storageBlocked: true};
     const downloads = pageContext('photomodes/index.html', lang, options).document;
