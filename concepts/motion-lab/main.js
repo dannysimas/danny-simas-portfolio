@@ -75,3 +75,43 @@ setMotion(reduced);position(0);document.fonts.ready.then(measure);window.addEven
 new ResizeObserver(measure).observe(document.querySelector('.instagram-shell'));
 
 setupMarquee(document.querySelector('.ribbon'));
+
+function setupStudioSlideshow() {
+  const scene = $('.studio-scene');
+  const photos = [...scene.querySelectorAll('img')];
+  let current = 0, visible = false, timer;
+
+  function advance() {
+    for (let offset = 1; offset < photos.length; offset++) {
+      const next = (current + offset) % photos.length;
+      if (!photos[next].complete || !photos[next].naturalWidth) continue;
+      photos[current].classList.remove('is-current');
+      photos[next].classList.add('is-current');
+      current = next;
+      break;
+    }
+  }
+
+  function sync() {
+    if (timer !== undefined) {
+      clearInterval(timer);
+      timer = undefined;
+    }
+    if (!visible || document.hidden || preference.matches) return;
+
+    for (const photo of scene.querySelectorAll('img[data-src]')) {
+      photo.src = photo.dataset.src;
+      photo.removeAttribute('data-src');
+    }
+    timer = setInterval(advance, 3000);
+  }
+
+  document.addEventListener('visibilitychange', sync);
+  preference.addEventListener('change', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .15;
+    sync();
+  }, {threshold: .15}).observe(scene);
+}
+
+setupStudioSlideshow();

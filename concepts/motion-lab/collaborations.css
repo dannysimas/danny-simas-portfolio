@@ -36,12 +36,28 @@
 .studio-copy .solid-link { margin-top: 1.5em; font-size: inherit; padding: .8em 1.3em; }
 .studio-copy .solid-link svg { width: 1.3em; height: 1.3em; }
 .studio-scene { position: absolute; z-index: -1; inset: 0 0 0 44%; }
-.studio-scene img {
+.studio-frames {
+  --studio-fade: 1.5s;
+  position: absolute;
+  inset: 0 0 0 -6%;
+  mask-image: linear-gradient(to right,
+    transparent, #0001 8%, #0003 15%, #0008 26%, #000c 35%, #000e 43%, #000 52%);
+}
+/* Keep the outgoing shot opaque beneath the next one until the fade finishes. */
+.studio-frames img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 54%;
-  mask-image: linear-gradient(to right, transparent, #000 46%);
+  opacity: 0;
+  transition: opacity 0s var(--studio-fade);
+}
+.studio-frames img.is-current {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--studio-fade) ease-in-out;
 }
 /* Four viewfinder corners leave the subject unobstructed. */
 .studio-scene::after {
@@ -60,7 +76,10 @@
 @media (max-width: 700px) {
   #for-studios { scroll-margin-top: 136px; }
   .studio-scene { position: relative; inset: auto; aspect-ratio: 16 / 9; }
-  .studio-scene img { mask-image: linear-gradient(#000 72%, transparent); }
+  .studio-frames {
+    inset: 0;
+    mask-image: linear-gradient(#000 65%, #000e 73%, #0008 83%, #0002 93%, transparent);
+  }
   .studio-scene::after { inset: 12% 7%; }
   .studio-copy { width: auto; padding: 12px 4vw 28px; }
   .studio-callout + #recognition { --studio-gap: 2.375rem; }

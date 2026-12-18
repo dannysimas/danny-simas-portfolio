@@ -212,6 +212,57 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(menu.querySelector('.menu-art img[data-preview="photo-mode-consulting"]').getAttribute('src'), '/wallpapers/assets/ab910a0aabc133fb08-preview.jpg');
   });
 
+  test(`${lang}: the studio slideshow respects motion preferences and visibility`, () => {
+    const {context, document, window, run} = pageContext('index.html', lang);
+    const scene = document.querySelector('.studio-scene');
+    assert.equal(scene.querySelector('button'), null);
+    const photos = [...scene.querySelectorAll('img')];
+    const current = () => photos.indexOf(scene.querySelector('.is-current'));
+    const listeners = [];
+    const preference = {matches: true, addEventListener: (_, fn) => listeners.push(fn)};
+    context.matchMedia = () => preference;
+    let onVisibility, advance;
+    context.IntersectionObserver = class {
+      constructor(callback) { this.callback = callback; }
+      observe(element) { if (element === scene) onVisibility = this.callback; }
+    };
+    context.setInterval = (fn, ms) => { assert.equal(ms, 3000); advance = fn; return 1; };
+    context.clearInterval = () => { advance = undefined; };
+    run('navigation.js');
+    run('main.js');
+
+    onVisibility([{intersectionRatio: 1}]);
+    assert.equal(current(), 0);
+    assert.equal(advance, undefined);
+    assert.ok(photos.slice(1).every(photo => !photo.hasAttribute('src')));
+    preference.matches = false;
+    listeners.forEach(fn => fn(preference));
+    photos.forEach((photo, index) => {
+      assert.ok(photo.hasAttribute('src'));
+      Object.defineProperty(photo, 'complete', {value: true});
+      Object.defineProperty(photo, 'naturalWidth', {value: index === 2 ? 0 : 900});
+    });
+
+    advance();
+    assert.equal(current(), 1);
+    onVisibility([{intersectionRatio: 0}]);
+    assert.equal(advance, undefined);
+    onVisibility([{intersectionRatio: 1}]);
+    assert.equal(current(), 1);
+    advance();
+    assert.equal(current(), 3, 'skip a failed image');
+    advance();
+    assert.equal(current(), 0, 'loop back to the rider');
+    document.hidden = true;
+    document.dispatchEvent(new window.Event('visibilitychange'));
+    assert.equal(advance, undefined);
+    document.hidden = false;
+    document.dispatchEvent(new window.Event('visibilitychange'));
+    assert.equal(typeof advance, 'function');
+    onVisibility([{intersectionRatio: 0}]);
+    assert.equal(advance, undefined);
+  });
+
   test(`${lang}: the homepage links to consulting directly after collaborations`, () => {
     const {document} = pageContext('index.html', lang, {storageBlocked: true});
     const section = document.querySelector('#collabs + #for-studios');
