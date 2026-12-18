@@ -2,9 +2,16 @@
 .studio-callout {
   position: relative;
   isolation: isolate;
-  margin-inline: 7vw;
+  /* The card edge and copy inset add up to the shared 7vw section gutter. */
+  margin-inline: 3vw;
   background: var(--frame-rules), linear-gradient(110deg, #111120, #080a10 55%);
   clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+}
+/* Split the space above the heading across the Recognition background edge. */
+.studio-callout + #recognition {
+  --studio-gap: clamp(3.5rem, 3vw, 7rem);
+  margin-top: var(--studio-gap);
+  padding-top: var(--studio-gap);
 }
 .studio-copy {
   width: 53%;
@@ -55,7 +62,8 @@
   .studio-scene { position: relative; inset: auto; aspect-ratio: 16 / 9; }
   .studio-scene img { mask-image: linear-gradient(#000 72%, transparent); }
   .studio-scene::after { inset: 12% 7%; }
-  .studio-copy { width: auto; padding: 12px 6vw 28px; }
+  .studio-copy { width: auto; padding: 12px 4vw 28px; }
+  .studio-callout + #recognition { --studio-gap: 2.375rem; }
   .studio-copy h2 { font-size: 10.8vw; }
 }
 @media (max-width: 360px) {
