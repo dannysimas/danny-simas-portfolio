@@ -47,7 +47,7 @@ document.querySelector('.header-actions')?.prepend(createLanguageSwitch());
 // Preserve the explicit choice across pages, including when localStorage is unavailable.
 for (const link of document.querySelectorAll('a[href]')) {
   const url = new URL(link.href, location.href);
-  if (url.origin === location.origin && /^\/(?:wallpapers\/|photomodes\/)?$/.test(url.pathname) && !link.closest('.language-switch')) {
+  if (url.origin === location.origin && /^\/(?:wallpapers\/|photomodes\/|photo-mode-consulting\/)?$/.test(url.pathname) && !link.closest('.language-switch')) {
     if (preference) link.href = languageUrl(url, language);
   }
 }

@@ -5,14 +5,15 @@ import vm from 'node:vm';
 import {parseHTML} from 'linkedom';
 import portuguese from '../concepts/motion-lab/locales/pt-BR.js';
 import content from '../concepts/motion-lab/content.js';
+import {socialIcons} from '../concepts/motion-lab/social-icons.js';
 import photomodes from '../concepts/motion-lab/photomodes-data.js';
 import {createFavourites, favouritesKey} from '../concepts/motion-lab/wallpapers/favourites.mjs';
 import {languageKey, languageUrl, normalizeLanguage, resolveLanguage, translate, translateDocument, localizeContent} from '../concepts/motion-lab/i18n-core.mjs';
 
 const root = new URL('../concepts/motion-lab/', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
-const pages = ['index.html', 'wallpapers/index.html', 'photomodes/index.html'];
-const unchanged = new Set(['DANNY', 'SIMAS', 'SIMAS.', 'DANNY SIMAS', 'Danny Simas', 'Menu', 'CLAIR OBSCUR: EXPEDITION 33', '@dannysimas']);
+const pages = ['index.html', 'wallpapers/index.html', 'photomodes/index.html', 'photo-mode-consulting/index.html'];
+const unchanged = new Set(['DANNY', 'SIMAS', 'SIMAS.', 'DANNY SIMAS', 'Danny Simas', 'Menu', 'CLAIR OBSCUR: EXPEDITION 33', '@dannysimas', 'EXODUS', 'Phantom Blade Zero']);
 
 test('explicit language wins; saved choice and disabled storage have predictable fallbacks', () => {
   const storage = {getItem: () => 'pt-BR'};
@@ -121,7 +122,7 @@ function pageContext(page, lang, {languages = ['en-US'], browserLanguage = 'en-U
   };
   const context = vm.createContext({document, location, URL, console, localStorage,
     languageKey, languageUrl, normalizeLanguage, resolveLanguage, translate, translateDocument, localizeContent, createFavourites, favouritesKey,
-    sourceContent: content, content, photomodes, socialIcons: {},
+    sourceContent: content, content, photomodes, socialIcons,
     innerWidth: 390, innerHeight: 844, scrollY: 0, performance,
     addEventListener() {}, requestAnimationFrame() {}, scrollTo() {}, scrollBy() {},
     matchMedia: () => ({matches: false, addEventListener() {}}),
@@ -190,6 +191,163 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(new URL(link.href).searchParams.get('wallpaper'), 'shared-image');
     assert.equal(new URL(link.href).searchParams.get('lang'), other);
     assert.equal(saved.get(languageKey), other);
+  });
+
+  for (const page of pages) test(`${lang}: ${page} lists For Studios fourth in Explore with the underwater preview`, () => {
+    const {document, window, run} = pageContext(page, lang, {storageBlocked: true});
+    run('navigation.js');
+    const menu = document.querySelector('#site-menu');
+    const links = [...menu.querySelectorAll('.menu-primary a')];
+    assert.equal(links.length, 9);
+    assert.deepEqual(links.slice(2, 5).map(link => link.dataset.preview), ['photomodes', 'photo-mode-consulting', 'about']);
+    const studios = links[3];
+    assert.equal(studios.querySelector('.menu-index').textContent, '04');
+    assert.equal(studios.querySelector('.menu-text').textContent, lang === 'pt-BR' ? 'Para Estúdios' : 'For Studios');
+    assert.equal(studios.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}`);
+    if (page === 'photo-mode-consulting/index.html') assert.equal(menu.querySelector('.is-previewed'), studios);
+    links[2].dispatchEvent(new window.Event('pointerenter'));
+    studios.dispatchEvent(new window.Event('focus'));
+    assert.equal(menu.querySelector('.is-previewed'), studios);
+    assert.equal(menu.querySelector('.menu-art-caption strong').textContent, lang === 'pt-BR' ? 'Consultoria em Modo Foto' : 'Photo Mode Consulting');
+    assert.equal(menu.querySelector('.menu-art img[data-preview="photo-mode-consulting"]').getAttribute('src'), '/wallpapers/assets/ab910a0aabc133fb08-preview.jpg');
+  });
+
+  test(`${lang}: studio and contact links keep the selected language without storage`, () => {
+    const options = {storageBlocked: true};
+    const downloads = pageContext('photomodes/index.html', lang, options).document;
+    const links = downloads.querySelectorAll('a.studio-link');
+    assert.equal(links.length, 1);
+    assert.equal(links[0].href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}`);
+
+    const {document} = pageContext('photo-mode-consulting/index.html', lang, options);
+    const contact = document.querySelectorAll('main .solid-link');
+    assert.equal(contact.length, 2);
+    for (const link of contact) assert.equal(link.href, `https://dannysimas.com/?lang=${lang}#contact`);
+    const meta = property => document.querySelector(`meta[property="${property}"]`).content;
+    assert.equal(meta('og:title'), document.title);
+    assert.equal(meta('og:description'), document.querySelector('meta[name="description"]').content);
+    assert.match(meta('og:description'), lang === 'pt-BR' ? /modo foto/i : /Photo Mode/);
+    assert.equal(meta('og:url'), document.querySelector('link[rel="canonical"]').href);
+  });
+
+  test(`${lang}: each studio example points to its own work`, () => {
+    const {document} = pageContext('photo-mode-consulting/index.html', lang);
+    const exodus = document.querySelector('.exodus .walkthrough');
+    const phantom = document.querySelector('.phantom-blade .walkthrough');
+    const jump = document.querySelector('.photomodes-intro .text-link');
+    assert.equal(jump.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}#prototypes`);
+    assert.equal(jump.hasAttribute('target'), false);
+    assert.equal(exodus.href, 'https://www.instagram.com/reel/DhDsH9nTu8_/');
+    assert.equal(phantom.href, 'https://www.instagram.com/reel/DfhfjwMR3oy/');
+    for (const [play, game] of [[exodus, 'EXODUS'], [phantom, 'Phantom Blade Zero']]) {
+      const card = play.closest('#prototypes .prototype');
+      assert.equal(card.querySelectorAll('.prototype-features li').length, 3);
+      assert.ok(play.getAttribute('aria-label').includes(game));
+      assert.equal(play.textContent, lang === 'pt-BR' ? 'Ver vídeo' : 'Play video');
+    }
+    const pending = document.querySelector('.exodus .photomode-pending');
+    assert.equal(pending.textContent, lang === 'pt-BR' ? 'Download em breve' : 'Download coming soon');
+    assert.equal(document.querySelector('.exodus a:not(.walkthrough)'), null);
+    const details = new URL(document.querySelector('.phantom-blade .text-link').href);
+    assert.equal(details.pathname, '/photomodes/');
+    assert.equal(details.searchParams.get('lang'), lang);
+    const downloads = pageContext('photomodes/index.html', lang);
+    downloads.run('photomodes.js');
+    const card = downloads.document.getElementById(details.hash.slice(1));
+    assert.equal(card.querySelector('h3').getAttribute('aria-label'), 'Phantom Blade Zero');
+  });
+
+  test(`${lang}: direct reel links stay external until a local video is configured`, () => {
+    const {document, window, run} = pageContext('photo-mode-consulting/index.html', lang);
+    const links = document.querySelectorAll('.prototype-frame .walkthrough');
+    assert.equal(links.length, 2);
+    run('photo-mode-consulting/main.js');
+    for (const link of links) {
+      assert.equal(link.target, '_blank');
+      assert.equal(link.hasAttribute('aria-haspopup'), false);
+      const click = new window.Event('click', {cancelable: true});
+      link.dispatchEvent(click);
+      assert.equal(click.defaultPrevented, false);
+    }
+    assert.equal(document.querySelector('main video, main iframe, #prototype-player video'), null);
+    for (const [card, name] of [['.exodus', 'exodus'], ['.phantom-blade', 'phantom-blade-zero']]) {
+      const cover = document.querySelector(`${card} .prototype-frame img`);
+      assert.equal(cover.getAttribute('src'), `/images/photomodes/${name}-landscape.jpg`);
+      assert.equal(cover.getAttribute('width'), '1232');
+      assert.equal(cover.getAttribute('height'), '706');
+      assert.ok(cover.alt);
+    }
+  });
+
+  test(`${lang}: only the configured prototype opens its video and releases it on close`, () => {
+    const {document, window, run} = pageContext('photo-mode-consulting/index.html', lang);
+    const player = document.getElementById('prototype-player');
+    const link = document.querySelector('.exodus .walkthrough');
+    link.dataset.video = '/test/example.mp4';
+    const create = document.createElement.bind(document);
+    const calls = [];
+    document.createElement = tag => {
+      const element = create(tag);
+      if (tag === 'video') {
+        element.play = async () => {calls.push('play');};
+        element.pause = () => calls.push('pause');
+        element.load = () => calls.push('load');
+      }
+      return element;
+    };
+    run('photo-mode-consulting/main.js');
+    assert.equal(player.querySelector('video'), null);
+    assert.equal(link.getAttribute('aria-haspopup'), 'dialog');
+    assert.equal(link.getAttribute('aria-label'), translate('Play video for {game}', {game: 'EXODUS'}, lang));
+    assert.equal(document.querySelector('.phantom-blade .walkthrough').hasAttribute('aria-haspopup'), false);
+    const modified = new window.Event('click', {cancelable: true});
+    modified.ctrlKey = true;
+    link.dispatchEvent(modified);
+    assert.equal(modified.defaultPrevented, false);
+    assert.equal(player.querySelector('video'), null);
+    const click = new window.Event('click', {cancelable: true});
+    link.dispatchEvent(click);
+    assert.equal(click.defaultPrevented, true);
+    assert.equal(player.open, true);
+    assert.equal(player.querySelector('video').src, link.dataset.video);
+    assert.equal(player.querySelector('video').poster, document.querySelector('.exodus img').src);
+    assert.equal(player.querySelector('h2').textContent, 'EXODUS');
+    assert.equal(player.querySelector('a').href, link.href);
+    assert.deepEqual(calls, ['play']);
+    player.querySelector('button').dispatchEvent(new window.Event('click'));
+    assert.equal(player.open, false);
+    assert.equal(player.querySelector('video'), null);
+    assert.equal(document.body.classList.contains('modal-open'), false);
+    assert.deepEqual(calls, ['play', 'pause', 'load']);
+  });
+
+  test(`${lang}: the sample review compares orbit and free cameras`, () => {
+    const {document} = pageContext('photo-mode-consulting/index.html', lang);
+    const example = document.getElementById('sample-review');
+    assert.equal(example.querySelector('.diagram-label').textContent, translate('Illustrative diagram', {}, lang));
+    const options = [...example.querySelectorAll('input[type="radio"][name="camera"]')];
+    assert.deepEqual(options.map(input => input.value), ['orbit', 'free']);
+    assert.deepEqual(options.filter(input => input.hasAttribute('checked')).map(input => input.value), ['orbit']);
+    const notes = options.map(input => document.getElementById(input.getAttribute('aria-describedby')).textContent);
+    assert.deepEqual(notes, ['Aim locked', 'Free aim'].map(text => translate(text, {}, lang)));
+    assert.deepEqual(options.map(input => input.parentNode.textContent),
+      ['Orbit camera', 'Free camera'].map(text => translate(text, {}, lang)));
+  });
+
+  test(`${lang}: the camera diagram has separate orbit, slide and aim controls`, () => {
+    const {document, window, run} = pageContext('photo-mode-consulting/index.html', lang);
+    run('photo-mode-consulting/main.js');
+    const study = document.querySelector('.framing-study');
+    const controls = study.querySelector('.camera-controls');
+    assert.equal(controls.hidden, false);
+    for (const [name, value] of [['orbit', '30'], ['slide', '60'], ['aim', '-15']]) {
+      const slider = controls.querySelector(`input[name="${name}"]`);
+      slider.value = value;
+      slider.dispatchEvent(new window.Event('input'));
+    }
+    assert.equal(study.style.getPropertyValue('--orbit'), '30');
+    assert.equal(study.style.getPropertyValue('--slide'), '60');
+    assert.equal(study.style.getPropertyValue('--aim'), '-15');
   });
 
   test(`${lang}: photomode downloads keep their exact URLs and game names`, () => {

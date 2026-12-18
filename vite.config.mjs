@@ -34,5 +34,5 @@ export default defineConfig({
  cacheDir:resolve(projectRoot,'node_modules/.vite'),
  appType:'mpa',
  plugins:[wallpaperApi(),wallpaperAssets()],
- build:{outDir:outputDir,emptyOutDir:true,rollupOptions:{input:{home:resolve(siteRoot,'index.html'),wallpapers:resolve(siteRoot,'wallpapers/index.html'),photomodes:resolve(siteRoot,'photomodes/index.html')}}}
+ build:{outDir:outputDir,emptyOutDir:true,rollupOptions:{input:{home:resolve(siteRoot,'index.html'),wallpapers:resolve(siteRoot,'wallpapers/index.html'),photomodes:resolve(siteRoot,'photomodes/index.html'),consulting:resolve(siteRoot,'photo-mode-consulting/index.html')}}}
 });

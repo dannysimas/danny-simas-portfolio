@@ -3,7 +3,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=path.resolve('dist');
 function exists(url){const clean=url.split(/[?#]/)[0];const file=path.resolve(root,'.'+clean);assert.ok(file.startsWith(root+path.sep),'Asset must stay in the build');assert.ok(fs.existsSync(file),'Missing built file: '+url)}
-for(const page of ['index.html','wallpapers/index.html','photomodes/index.html']){
+const pages=['index.html','wallpapers/index.html','photomodes/index.html','photo-mode-consulting/index.html'];
+for(const page of pages){
  const html=fs.readFileSync(path.join(root,page),'utf8');
  assert.ok(!/noindex|127\.0\.0\.1|localhost/.test(html),'Development metadata in '+page);
  assert.match(html,/<link rel="canonical" href="https:\/\/dannysimas\.com/);
@@ -20,4 +21,4 @@ const photomodes=(await import('../concepts/motion-lab/photomodes-data.js')).def
 for(const mode of photomodes)if(mode.preview?.startsWith('/'))exists(mode.preview);
 for(const file of ['catalog.json','source-inventory.json','import-dropbox.mjs'])assert.ok(!fs.existsSync(path.join(root,'wallpapers',file)),'Maintenance file accidentally published');
 exists('/robots.txt');exists('/sitemap.xml');exists('/favicon.png');
-console.log('Production package verified: 3 pages, '+catalog.length*2+' wallpaper previews, all portfolio images, photomode covers, metadata, and contact form.');
+console.log('Production package verified: '+pages.length+' pages, '+catalog.length*2+' wallpaper previews, all portfolio images, photomode covers, metadata, and contact form.');
