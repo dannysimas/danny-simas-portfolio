@@ -124,7 +124,7 @@ function pageContext(page, lang, {languages = ['en-US'], browserLanguage = 'en-U
     languageKey, languageUrl, normalizeLanguage, resolveLanguage, translate, translateDocument, localizeContent, createFavourites, favouritesKey,
     sourceContent: content, content, photomodes, socialIcons,
     innerWidth: 390, innerHeight: 844, scrollY: 0, performance,
-    addEventListener() {}, requestAnimationFrame() {}, scrollTo() {}, scrollBy() {},
+    addEventListener() {}, removeEventListener() {}, requestAnimationFrame() {}, scrollTo() {}, scrollBy() {},
     matchMedia: () => ({matches: false, addEventListener() {}}),
     IntersectionObserver: class {observe() {} unobserve() {} disconnect() {}},
     ResizeObserver: class {observe() {}}, MutationObserver: class {observe() {}},
@@ -366,12 +366,54 @@ for (const lang of ['en', 'pt-BR']) {
       assert.equal(url.searchParams.get('start'), '0');
       assert.equal(url.searchParams.get('autoplay'), '1');
       assert.equal(url.searchParams.get('playsinline'), '1');
+      assert.equal(url.searchParams.get('enablejsapi'), '1');
+      assert.equal(url.searchParams.get('origin'), 'https://dannysimas.com');
       assert.equal(panel.querySelector('a').href, link.href);
       assert.equal(panel.querySelector('button').getAttribute('aria-label'), lang === 'pt-BR' ? 'Fechar vídeo' : 'Close video');
       panel.querySelector('button').click();
       assert.equal(document.querySelector('iframe'), null);
       assert.equal(cover.hidden, false);
       assert.equal(panel.hidden, true);
+    }
+  });
+
+  test(`${lang}: EXODUS switches off only the initial YouTube captions`, () => {
+    const {context, document, window, run} = pageContext('photo-mode-consulting/index.html', lang);
+    const events = new EventTarget();
+    context.addEventListener = events.addEventListener.bind(events);
+    context.removeEventListener = events.removeEventListener.bind(events);
+    run('photo-mode-consulting/main.js');
+    const origin = 'https://www.youtube-nocookie.com';
+    const enabled = {event: 'apiInfoDelivery', info: {captions: {track: {languageCode: 'en'}}}};
+    for (const state of ['enabled', 'disabled', 'playing', 'closed']) {
+      const sent = [];
+      document.querySelector('.exodus .walkthrough').click();
+      const frame = document.querySelector('.exodus iframe');
+      const close = document.querySelector('.exodus .inline-player button');
+      const source = {postMessage(data, target) {
+        assert.equal(target, origin);
+        sent.push(JSON.parse(data));
+      }};
+      Object.defineProperty(frame, 'contentWindow', {value: source});
+      const receive = (data, overrides) => events.dispatchEvent(Object.assign(new Event('message'), {
+        origin, source, data: JSON.stringify(data), ...overrides
+      }));
+      frame.dispatchEvent(new window.Event('load'));
+      assert.deepEqual(sent, [{event: 'listening'}]);
+      receive(enabled, {origin: 'https://example.com'});
+      receive(enabled, {source: {}});
+      receive(enabled, {data: 'invalid'});
+      receive({event: 'onReady'});
+      assert.equal(sent.length, 1);
+      if (state === 'closed') close.click();
+      if (state === 'disabled') receive({event: 'apiInfoDelivery', info: {captions: {track: {}}}});
+      if (state === 'playing') receive({event: 'infoDelivery', info: {currentTime: 5}});
+      receive(enabled);
+      receive(enabled);
+      if (state === 'enabled') {
+        assert.deepEqual(sent.slice(1), [{event: 'command', func: 'unloadModule', args: ['captions']}]);
+      } else assert.equal(sent.length, 1);
+      if (state !== 'closed') close.click();
     }
   });
 

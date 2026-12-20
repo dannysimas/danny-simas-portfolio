@@ -36,6 +36,37 @@ function isPlainClick(event) {
   return !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
 }
 
+const youtubeOrigin = 'https://www.youtube-nocookie.com';
+
+// YouTube can restore captions after onReady. Wait for the first caption
+// settings, then stop listening so the viewer stays in control of CC.
+function startWithCaptionsOff(frame) {
+  function send(message) {
+    frame.contentWindow.postMessage(JSON.stringify(message), youtubeOrigin);
+  }
+  function onLoad() {
+    window.addEventListener('message', onMessage);
+    send({event: 'listening'});
+  }
+  function stop() {
+    frame.removeEventListener('load', onLoad);
+    window.removeEventListener('message', onMessage);
+  }
+  function onMessage(event) {
+    if (event.origin !== youtubeOrigin || event.source !== frame.contentWindow) return;
+    let message;
+    try { message = JSON.parse(event.data); } catch { return; }
+    if (message?.event === 'infoDelivery' && message.info?.currentTime > 1) return stop();
+    if (message?.event !== 'apiInfoDelivery' || !message.info?.captions) return;
+    stop();
+    if (message.info.captions.track?.languageCode) {
+      send({event: 'command', func: 'unloadModule', args: ['captions']});
+    }
+  }
+  frame.addEventListener('load', onLoad, {once: true});
+  return stop;
+}
+
 // Only contact YouTube after the visitor chooses to play the walkthrough.
 for (const panel of document.querySelectorAll('.inline-player')) {
   const cover = panel.closest('.prototype').querySelector('.prototype-frame');
@@ -56,17 +87,19 @@ for (const panel of document.querySelectorAll('.inline-player')) {
     video.title = label;
     video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     video.referrerPolicy = 'strict-origin-when-cross-origin';
-    video.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&start=0`;
+    video.src = `${youtubeOrigin}/embed/${id}?autoplay=1&playsinline=1&start=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    const stopListening = startWithCaptionsOff(video);
     cover.hidden = true;
     panel.hidden = false;
     panel.prepend(video);
     video.focus({preventScroll: true});
-  });
-  panel.querySelector('button').addEventListener('click', () => {
-    panel.querySelector('iframe').remove();
-    panel.hidden = true;
-    cover.hidden = false;
-    link.focus({preventScroll: true});
+    panel.querySelector('button').addEventListener('click', () => {
+      stopListening();
+      video.remove();
+      panel.hidden = true;
+      cover.hidden = false;
+      link.focus({preventScroll: true});
+    }, {once: true});
   });
 }
 
