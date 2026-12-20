@@ -300,22 +300,20 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(jump.hasAttribute('target'), false);
     assert.equal(exodus.href, 'https://www.instagram.com/reel/DhDsH9nTu8_/');
     assert.equal(phantom.href, 'https://www.instagram.com/reel/DfhfjwMR3oy/');
+    const downloads = pageContext('photomodes/index.html', lang);
+    downloads.run('photomodes.js');
     for (const [play, game] of [[exodus, 'EXODUS'], [phantom, 'Phantom Blade Zero']]) {
       const card = play.closest('#prototypes .prototype');
       assert.equal(card.querySelectorAll('.prototype-features li').length, 3);
       assert.ok(play.getAttribute('aria-label').includes(game));
       assert.equal(play.textContent, lang === 'pt-BR' ? 'Ver vídeo' : 'Play video');
+      const details = new URL(card.querySelector('.text-link').href);
+      assert.equal(details.pathname, '/photomodes/');
+      assert.equal(details.searchParams.get('lang'), lang);
+      const destination = downloads.document.getElementById(details.hash.slice(1));
+      assert.equal(destination.querySelector('h3').getAttribute('aria-label'), game);
+      assert.ok(destination.querySelector('a.photomode-download'));
     }
-    const pending = document.querySelector('.exodus .photomode-pending');
-    assert.equal(pending.textContent, lang === 'pt-BR' ? 'Download em breve' : 'Download coming soon');
-    assert.equal(document.querySelector('.exodus a:not(.walkthrough)'), null);
-    const details = new URL(document.querySelector('.phantom-blade .text-link').href);
-    assert.equal(details.pathname, '/photomodes/');
-    assert.equal(details.searchParams.get('lang'), lang);
-    const downloads = pageContext('photomodes/index.html', lang);
-    downloads.run('photomodes.js');
-    const card = downloads.document.getElementById(details.hash.slice(1));
-    assert.equal(card.querySelector('h3').getAttribute('aria-label'), 'Phantom Blade Zero');
   });
 
   test(`${lang}: direct reel links stay external until a local video is configured`, () => {
@@ -414,7 +412,10 @@ for (const lang of ['en', 'pt-BR']) {
   test(`${lang}: photomode downloads keep their exact URLs and game names`, () => {
     const {document, run} = pageContext('photomodes/index.html', lang);
     run('photomodes.js');
+    run('photomodes/main.js');
     assert.equal(document.querySelectorAll('.photomode-card').length, photomodes.length);
+    const count = String(photomodes.length).padStart(2, '0');
+    assert.equal(document.querySelector('#photomode-count').textContent, translate('{count} PHOTOMODES', {count}, lang));
     photomodes.forEach(mode => {
       const card = document.getElementById('photomode-' + mode.id);
       assert.equal(card.querySelector('h3').getAttribute('aria-label'), mode.game);
@@ -424,6 +425,18 @@ for (const lang of ['en', 'pt-BR']) {
       }
     });
     assert.match(document.querySelector('.photomode-cover-title').textContent, lang === 'pt-BR' ? /BAIXAR/ : /DOWNLOAD/);
+  });
+
+  test(`${lang}: EXODUS identifies the Steam demo before download and shows its supported build`, () => {
+    const {document, run} = pageContext('photomodes/index.html', lang);
+    run('photomodes.js');
+    const card = document.getElementById('photomode-exodus');
+    assert.equal(card.querySelector('h3 span:last-child').textContent, lang === 'pt-BR' ? 'DEMO DA STEAM' : 'STEAM DEMO');
+    assert.match(card.querySelector('.photomode-setup').textContent, /26657393/);
+    const download = new URL(card.querySelector('.photomode-download').href);
+    assert.equal(download.searchParams.get('dl'), '1');
+    assert.equal(card.querySelector('.photomode-cover-link').href, download.href);
+    assert.equal(card.querySelector('.photomode-discussion-link').dataset.discussionGame, 'exodus');
   });
 
   test(`${lang}: favourites work on cards, in previews and with existing game filters`, () => {
