@@ -320,6 +320,8 @@ export default {
   "Official cover art of a swordsman in a wide-brimmed hat drawing his blade.": "Arte oficial da capa com um espadachim de chapéu de aba larga desembainhando a espada.",
   "Play video": "Ver vídeo",
   "Play video for {game}": "Ver vídeo de {game}",
+  "Watch on YouTube": "Ver no YouTube",
+  "Close video": "Fechar vídeo",
   "Open video in a new tab": "Abrir vídeo em uma nova aba",
   "Play video for EXODUS (opens in a new tab)": "Ver vídeo de EXODUS (abre em uma nova aba)",
   "Custom Photo Mode": "Modo foto personalizado",

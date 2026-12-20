@@ -31,8 +31,46 @@ menu.addEventListener('close', () => {
 });
 menu.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => menu.close()));
 
-// Keep reel links intact for unconfigured cards, modified clicks and browsers
-// without dialog support. Load local media only in response to a play request.
+// Keep the original link for modified clicks and browsers without JavaScript.
+function isPlainClick(event) {
+  return !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+}
+
+// Only contact YouTube after the visitor chooses to play the walkthrough.
+for (const panel of document.querySelectorAll('.inline-player')) {
+  const cover = panel.closest('.prototype').querySelector('.prototype-frame');
+  const link = cover.querySelector('.walkthrough');
+  if (link.dataset.video) continue;
+  const source = new URL(link.href);
+  const id = source.searchParams.get('v');
+  if (source.origin !== 'https://www.youtube.com' || !/^[\w-]{11}$/.test(id)) continue;
+
+  const game = cover.querySelector('h2').textContent;
+  const label = t('Play video for {game}', {game});
+  link.setAttribute('aria-label', label);
+  panel.querySelector('a').href = link.href;
+  link.addEventListener('click', event => {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    const video = document.createElement('iframe');
+    video.title = label;
+    video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    video.referrerPolicy = 'strict-origin-when-cross-origin';
+    video.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&start=0`;
+    cover.hidden = true;
+    panel.hidden = false;
+    panel.prepend(video);
+    video.focus({preventScroll: true});
+  });
+  panel.querySelector('button').addEventListener('click', () => {
+    panel.querySelector('iframe').remove();
+    panel.hidden = true;
+    cover.hidden = false;
+    link.focus({preventScroll: true});
+  });
+}
+
+// Local videos use the existing dialog.
 const player = document.querySelector('#prototype-player');
 if (typeof player.showModal === 'function') {
   const fallback = player.querySelector('a');
@@ -45,7 +83,7 @@ if (typeof player.showModal === 'function') {
     link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-label', label);
     link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (!isPlainClick(event)) return;
       event.preventDefault();
       player.querySelector('h2').textContent = game;
       fallback.href = link.href;

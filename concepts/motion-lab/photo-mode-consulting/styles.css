@@ -178,6 +178,36 @@ html[lang=pt-BR] .studio-page .photomodes-intro h1 { font-size: 7.35vw; }
   border-left: .5em solid currentColor;
 }
 .walkthrough:is(:hover, :focus-visible) span::before { background: #b6f5fe; }
+.prototype-frame[hidden] { display: none; }
+/* Keep the card decoration clear of YouTube's controls. */
+.prototype:has(.inline-player:not([hidden])) { clip-path: none; }
+.prototype:has(.inline-player:not([hidden]))::before { display: none; }
+.inline-player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  background: #000;
+}
+.video-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1em;
+  padding: .25em var(--inset);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--reading-control, 1rem);
+}
+.video-actions :is(a, button) { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+.video-actions a { color: var(--cyan); }
+.video-actions button { color: var(--white); }
+.video-actions button span { font-size: 1.5em; }
+.video-actions :is(a, button):hover { text-decoration: underline; }
+@container (max-width: 380px) {
+  .video-actions { font-size: .875rem; gap: 0 .5em; padding-inline: 5%; }
+}
 @media (max-width: 1000px) {
   .prototypes { grid-template-columns: 1fr; }
   .prototype > p { max-width: 56ch; }

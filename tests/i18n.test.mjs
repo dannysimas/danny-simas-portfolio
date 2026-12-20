@@ -298,7 +298,7 @@ for (const lang of ['en', 'pt-BR']) {
     const jump = document.querySelector('.photomodes-intro .text-link');
     assert.equal(jump.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}#prototypes`);
     assert.equal(jump.hasAttribute('target'), false);
-    assert.equal(exodus.href, 'https://www.instagram.com/reel/DhDsH9nTu8_/');
+    assert.equal(exodus.href, 'https://www.youtube.com/watch?v=XXG-2mOnUB4');
     assert.equal(phantom.href, 'https://www.instagram.com/reel/DfhfjwMR3oy/');
     const downloads = pageContext('photomodes/index.html', lang);
     downloads.run('photomodes.js');
@@ -316,18 +316,17 @@ for (const lang of ['en', 'pt-BR']) {
     }
   });
 
-  test(`${lang}: direct reel links stay external until a local video is configured`, () => {
+  test(`${lang}: covers load without video requests and the Phantom Blade reel stays external`, () => {
     const {document, window, run} = pageContext('photo-mode-consulting/index.html', lang);
     const links = document.querySelectorAll('.prototype-frame .walkthrough');
     assert.equal(links.length, 2);
     run('photo-mode-consulting/main.js');
-    for (const link of links) {
-      assert.equal(link.target, '_blank');
-      assert.equal(link.hasAttribute('aria-haspopup'), false);
-      const click = new window.Event('click', {cancelable: true});
-      link.dispatchEvent(click);
-      assert.equal(click.defaultPrevented, false);
-    }
+    const phantom = document.querySelector('.phantom-blade .walkthrough');
+    assert.equal(phantom.target, '_blank');
+    assert.equal(phantom.hasAttribute('aria-haspopup'), false);
+    const click = new window.Event('click', {cancelable: true});
+    phantom.dispatchEvent(click);
+    assert.equal(click.defaultPrevented, false);
     assert.equal(document.querySelector('main video, main iframe, #prototype-player video'), null);
     for (const [card, name] of [['.exodus', 'exodus'], ['.phantom-blade', 'phantom-blade-zero']]) {
       const cover = document.querySelector(`${card} .prototype-frame img`);
@@ -335,6 +334,44 @@ for (const lang of ['en', 'pt-BR']) {
       assert.equal(cover.getAttribute('width'), '1232');
       assert.equal(cover.getAttribute('height'), '706');
       assert.ok(cover.alt);
+    }
+  });
+
+  test(`${lang}: EXODUS plays inline from the beginning and closing restores the cover`, () => {
+    const {document, window, run} = pageContext('photo-mode-consulting/index.html', lang);
+    const cover = document.querySelector('.exodus .prototype-frame');
+    const link = cover.querySelector('.walkthrough');
+    const panel = document.querySelector('.exodus .inline-player');
+    run('photo-mode-consulting/main.js');
+    const label = translate('Play video for {game}', {game: 'EXODUS'}, lang);
+    assert.equal(link.getAttribute('aria-label'), label);
+    const modified = new window.Event('click', {cancelable: true});
+    modified.ctrlKey = true;
+    link.dispatchEvent(modified);
+    assert.equal(modified.defaultPrevented, false);
+    assert.equal(panel.querySelector('iframe'), null);
+    assert.equal(panel.hidden, true);
+
+    for (let i = 0; i < 2; i++) {
+      const click = new window.Event('click', {cancelable: true});
+      link.dispatchEvent(click);
+      assert.equal(click.defaultPrevented, true);
+      assert.equal(cover.hidden, true);
+      assert.equal(panel.hidden, false);
+      assert.equal(document.querySelectorAll('iframe').length, 1);
+      const video = panel.querySelector('iframe');
+      assert.equal(video.title, label);
+      const url = new URL(video.src);
+      assert.equal(url.origin + url.pathname, 'https://www.youtube-nocookie.com/embed/XXG-2mOnUB4');
+      assert.equal(url.searchParams.get('start'), '0');
+      assert.equal(url.searchParams.get('autoplay'), '1');
+      assert.equal(url.searchParams.get('playsinline'), '1');
+      assert.equal(panel.querySelector('a').href, link.href);
+      assert.equal(panel.querySelector('button').getAttribute('aria-label'), lang === 'pt-BR' ? 'Fechar vídeo' : 'Close video');
+      panel.querySelector('button').click();
+      assert.equal(document.querySelector('iframe'), null);
+      assert.equal(cover.hidden, false);
+      assert.equal(panel.hidden, true);
     }
   });
 
