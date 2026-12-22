@@ -405,7 +405,6 @@ export default {
   "Version": "Versão",
   "Uploaded": "Publicado",
   "Last updated": "Atualizado",
-  "Test 7": "Teste 7",
   "Download photomode": "Baixar modo foto",
   "Download coming soon": "Download em breve",
   "Setup & compatibility": "Instalação e compatibilidade",

@@ -170,7 +170,6 @@ export default [
     "downloadUrl": "https://www.dropbox.com/scl/fi/1kovl06744a2766744ohq/TSC2-PhotoMode-Unlocked-Camera.zip?rlkey=fa7ctmhijvc95mw5p4s0223wj&dl=1",
     "preview": "/images/photomodes/the-sinking-city-2.jpg",
     "version": "7",
-    "build": "Test 7",
     "uploaded": "2026-11-21",
     "platform": "Windows PC",
     "requirements": [
