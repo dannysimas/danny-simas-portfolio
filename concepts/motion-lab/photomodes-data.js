@@ -11,6 +11,7 @@ export default [
     "downloadUrl": "https://www.dropbox.com/scl/fi/v6o8x2eebiydgm0mgyixr/EXODUS-Photo-Mode-v0.2.43-Steam-Demo.zip?rlkey=3yjjetktpo5gnrohcpcqo44vx&dl=1",
     "preview": "/images/photomodes/exodus.jpg",
     "version": "0.2.43",
+    "uploaded": "2026-12-20",
     "platform": "Windows PC",
     "requirements": [
       "UE4SS is included. Stop if the installer detects another loader or an unsupported build.",
@@ -34,7 +35,10 @@ export default [
     ],
     "downloadUrl": "https://www.dropbox.com/scl/fi/7b4pcw301agwekfmnyl0x/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview100-Steam.zip?rlkey=oxs8ulbe1nunzi0jxy2n837iq&dl=1",
     "preview": "/images/photomodes/phantom-blade-zero.jpg",
-    "version": "0.5.0-preview100",
+    "version": "0.5.0",
+    "build": "0.5.0-preview100",
+    "uploaded": "2026-11-21",
+    "updated": "2026-12-21",
     "platform": "Windows / Steam",
     "requirements": [
       "Includes UE4SS. No separate loader or ReShade installation is needed.",
@@ -60,7 +64,8 @@ export default [
     ],
     "downloadUrl": "https://www.dropbox.com/scl/fi/i3t0qclg4oxu6ftl4zdnm/KH3-FreeCam-PhotoMode-v1.zip?rlkey=bzh1h9mdsgy29tkuqtv9tvdsk&dl=1",
     "preview": "/images/photomodes/kingdom-hearts-3.jpg",
-    "version": "3 (Test 7)",
+    "version": "3",
+    "uploaded": "2026-11-21",
     "platform": "Windows / Steam",
     "requirements": [
       "Keep only one FreeCam PAK active. The README documents the Steam installation path."
@@ -83,6 +88,7 @@ export default [
     "downloadUrl": "https://www.dropbox.com/scl/fi/74d24s9xos4tch6040tgf/EDayFreeCamera-v0.3.11-Final.zip?rlkey=n03d8o4a68gwcupi0x3ecmtf6&dl=1",
     "preview": "/images/photomodes/gears-of-war-e-day.jpg",
     "version": "0.3.11",
+    "uploaded": "2026-11-21",
     "platform": "Windows PC",
     "requirements": [
       "Requires an existing, working Ultra+ UE4SS setup for E-Day. Loader binaries are not included.",
@@ -111,7 +117,8 @@ export default [
     ],
     "downloadUrl": "https://www.dropbox.com/scl/fi/5ulqmwquftq0e0ns8ddx6/Photomode-v1.1.zip?rlkey=2t04ib2xsakbjpa852dwcs46s&dl=1",
     "preview": "/images/photomodes/resonance-a-plague-tale-legacy.jpg",
-    "version": "1.1 / Test 7G",
+    "version": "1.1",
+    "uploaded": "2026-11-21",
     "platform": "Windows PC",
     "requirements": [
       "Extends the game’s native Photo Mode. The shortcut does not open or close Photo Mode."
@@ -133,6 +140,7 @@ export default [
     "downloadUrl": "https://www.dropbox.com/scl/fi/28wpr4h7ww69c8f0wix6e/GalacticPhotoMode-v0.1.17.zip?rlkey=p8itni0kbcn5uc1sv6ebac7h7&dl=1",
     "preview": "/images/photomodes/star-wars-galactic-racer.jpg",
     "version": "0.1.17",
+    "uploaded": "2026-11-21",
     "platform": "Windows / Steam",
     "requirements": [
       "Install UE4SS Galactic Racer Edition separately. This download contains only the photomode scripts.",
@@ -161,7 +169,9 @@ export default [
     ],
     "downloadUrl": "https://www.dropbox.com/scl/fi/1kovl06744a2766744ohq/TSC2-PhotoMode-Unlocked-Camera.zip?rlkey=fa7ctmhijvc95mw5p4s0223wj&dl=1",
     "preview": "/images/photomodes/the-sinking-city-2.jpg",
-    "version": "Test 7",
+    "version": "7",
+    "build": "Test 7",
+    "uploaded": "2026-11-21",
     "platform": "Windows PC",
     "requirements": [
       "Only one version.dll mod and one camera-range PAK/UCAS/UTOC set can be active.",

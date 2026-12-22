@@ -464,6 +464,30 @@ for (const lang of ['en', 'pt-BR']) {
     assert.match(document.querySelector('.photomode-cover-title').textContent, lang === 'pt-BR' ? /BAIXAR/ : /DOWNLOAD/);
   });
 
+  test(`${lang}: photomode cards separate release details from platform and build information`, () => {
+    const {document, run} = pageContext('photomodes/index.html', lang);
+    run('photomodes.js');
+    for (const mode of photomodes.filter(mode => mode.downloadUrl)) {
+      const card = document.getElementById('photomode-' + mode.id);
+      const meta = card.querySelector('.photomode-meta');
+      assert.deepEqual([...meta.querySelectorAll('dt')].map(label => label.textContent),
+        lang === 'pt-BR' ? ['Versão', 'Publicado', 'Atualizado'] : ['Version', 'Uploaded', 'Last updated']);
+      assert.match(mode.version, /^\d+(?:\.\d+)*$/);
+      assert.equal(meta.querySelector('dd').textContent, mode.version);
+      const dates = [...meta.querySelectorAll('time')];
+      assert.deepEqual(dates.map(date => date.getAttribute('datetime')), [mode.uploaded, mode.updated ?? mode.uploaded]);
+      assert.ok(!mode.updated || mode.updated >= mode.uploaded);
+      for (const date of dates) {
+        assert.match(date.textContent, lang === 'pt-BR' ? /^\d{2}\/\d{2}\/\d{4}$/ : /^[A-Z][a-z]{2} \d{2}, \d{4}$/);
+      }
+      const setup = card.querySelector('.photomode-setup').textContent;
+      for (const detail of [mode.platform, mode.build].filter(Boolean)) {
+        assert.ok(setup.includes(translate(detail, {}, lang)));
+        assert.ok(!meta.textContent.includes(translate(detail, {}, lang)));
+      }
+    }
+  });
+
   test(`${lang}: EXODUS identifies the Steam demo before download and shows its supported build`, () => {
     const {document, run} = pageContext('photomodes/index.html', lang);
     run('photomodes.js');
