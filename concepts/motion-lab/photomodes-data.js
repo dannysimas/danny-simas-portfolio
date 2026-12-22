@@ -32,21 +32,24 @@ export default [
       "PHANTOM",
       "BLADE ZERO"
     ],
-    "downloadUrl": "https://www.dropbox.com/scl/fi/6q7w7mwszgfhw56z0zytj/PBZ-Photomode-0.5.0-preview92-Drop-In.zip?rlkey=wjqpdfq0ffh43vve8qzs0xb6g&dl=1",
+    "downloadUrl": "https://www.dropbox.com/scl/fi/7b4pcw301agwekfmnyl0x/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview100-Steam.zip?rlkey=oxs8ulbe1nunzi0jxy2n837iq&dl=1",
     "preview": "/images/photomodes/phantom-blade-zero.jpg",
-    "version": "0.5.0-preview92",
+    "version": "0.5.0-preview100",
     "platform": "Windows / Steam",
     "requirements": [
       "Includes UE4SS. No separate loader or ReShade installation is needed.",
-      "If another mod uses dwmapi.dll or ue4ss, do not overwrite its files."
+      "Built-in capture requires Windows 10 version 2004 or later, or Windows 11.",
+      "Stop if the installer detects another loader or an unsupported build. Never overwrite another mod’s files."
     ],
     "installation": [
-      "Close the game and extract the ZIP. Back up existing photomode files before updating.",
-      "In Steam, choose Manage → Browse local files, then open platform/steam beside PBZ.exe.",
-      "Copy dwmapi.dll and the ue4ss folder into that folder, then launch the game and load your save."
+      "Close the game. If updating a standalone installation, follow README.txt to disable, back up and remove the previous version first.",
+      "Extract the entire ZIP into a new folder outside the game. Keep it to disable Photo Mode later.",
+      "In Steam, right-click Phantom Blade Zero and choose Manage → Browse local files. Copy the path to the game folder that contains the platform subfolder.",
+      "Right-click Install-Photomode.ps1 and choose Run with PowerShell. Paste the path when prompted and press Enter.",
+      "After the installer confirms success, launch the game through Steam and load a save."
     ],
-    "compatibility": "For Steam build 26367565 / CL-302256_JKS-17280. Other builds are unverified.",
-    "controls": "F8 or L3 + R3 opens photomode. F8 or Esc exits. Disable this mod after a game update until compatibility is confirmed."
+    "compatibility": "For Steam build 26936481 / CL-304629_JKS-17496. Disable Photo Mode before updating the game.",
+    "controls": "Press F8 to open or close Photo Mode, H to hide the panel, P to switch orientation and F6 to save a PNG. On a controller, press L3 + R3 to open and Menu or Options to exit."
   },
   {
     "id": "kingdom-hearts-3",
