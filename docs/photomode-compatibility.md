@@ -14,11 +14,13 @@ SHA-256 `01b7e8c701fab48b32156b60ba07d3e2574b5f315d32e500660b1ea51d83c5b6`
 
 ## Phantom Blade Zero
 
-Package `PBZ/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview100-Steam.zip`
+Package `PBZ/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview100-Steam-Drag-and-Drop.zip`
 
-SHA-256 `28c1b17277e110a2a861c49106d2dba2cb74fc909c144635d12bdd4032f6d036`
+SHA-256 `a47acfed6282734b11d6ab3c776ee5ac62b6ef69a88c0141add93bd7bfe3c63b`
 
-`README.txt` covers v0.5.0-preview100 for Windows and Steam build 26936481 / CL-304629_JKS-17496. Run `Install-Photomode.ps1` with the game folder containing `platform`. Manual installation is for fresh installs only. All 120 payload files in the public ZIP matched the SHA-256 hashes in `manifest.json`.
+`README.txt` covers v0.5.0-preview100 for Windows and Steam build 26936481 / CL-304629_JKS-17496.
+
+Drag-and-drop package, 2026-12-23. Copy the two items inside `Game files` into `platform/steam` beside `PBZ.exe`. The 120 runtime files match the tested installation. The public Dropbox ZIP matched the local release checksum.
 
 ## Kingdom Hearts 3
 
