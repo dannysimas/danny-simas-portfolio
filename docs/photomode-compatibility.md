@@ -1,16 +1,18 @@
 # Photomode compatibility sources
 
-The original six public Dropbox downloads matched their local packages byte for byte on 2026-11-22. The EXODUS download matched its release checksum on 2026-12-20. Compatibility details come from each included README. Verification did not include running the binaries or testing in game.
+The original six public Dropbox downloads matched their local packages byte for byte on 2026-11-22. The updated EXODUS and Phantom Blade Zero downloads matched their local drag-and-drop packages on 2026-12-23. Compatibility details come from each included README. Verification did not include running the binaries or testing in game.
 
 Update `concepts/motion-lab/photomodes-data.js` and its Portuguese translations whenever a shared ZIP changes. Preserve distinctions between tested platforms, expected compatibility and unverified behavior. Do not infer a game build or testing date from the ZIP filename or filesystem timestamps.
 
 ## EXODUS
 
-Package `Exodus/EXODUS-Photo-Mode-v0.2.43-Steam-Demo.zip`
+Package `Exodus/EXODUS-Photo-Mode-v0.2.43-Steam-Demo-Drag-and-Drop.zip`
 
-SHA-256 `01b7e8c701fab48b32156b60ba07d3e2574b5f315d32e500660b1ea51d83c5b6`
+SHA-256 `bdaf4df6616df121a241b0ada566180e2864f639e4e9d83ca8fce418839123ea`
 
 `README.txt` covers v0.2.43 for Windows and Steam EXODUS Demo build 26657393 only. UE4SS is included. Built-in capture requires Windows 10 version 2004 or later, or Windows 11.
+
+Drag-and-drop package, 2026-12-23. Copy the two items inside `Game files` into `AE/Binaries/Win64` beside `Exodus-Win64-Shipping.exe`. The 125 runtime files match the tested installation. The public Dropbox ZIP matched the local release checksum.
 
 ## Phantom Blade Zero
 

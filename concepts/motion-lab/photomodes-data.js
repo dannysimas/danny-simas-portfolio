@@ -8,23 +8,25 @@ export default [
       "EXODUS",
       "STEAM DEMO"
     ],
-    "downloadUrl": "https://www.dropbox.com/scl/fi/v6o8x2eebiydgm0mgyixr/EXODUS-Photo-Mode-v0.2.43-Steam-Demo.zip?rlkey=3yjjetktpo5gnrohcpcqo44vx&dl=1",
+    "downloadUrl": "https://www.dropbox.com/scl/fi/axp88vpps1wwy65zqv4d6/EXODUS-Photo-Mode-v0.2.43-Steam-Demo-Drag-and-Drop.zip?rlkey=e25ik9s1mvzd4o33gh4oxvxqt&dl=1",
     "preview": "/images/photomodes/exodus.jpg",
     "version": "0.2.43",
     "uploaded": "2026-12-20",
     "platform": "Windows PC",
     "requirements": [
-      "UE4SS is included. Stop if the installer detects another loader or an unsupported build.",
+      "UE4SS is included. Check the demo build before copying any files.",
       "Built-in capture requires Windows 10 version 2004 or later, or Windows 11."
     ],
     "installation": [
-      "Close EXODUS and extract the full ZIP outside the game folder. Keep the extracted files to disable Photo Mode later.",
-      "In Steam, right-click EXODUS Demo and choose Manage → Browse local files. Copy the path to the folder containing Exodus.exe and AE.",
-      "Right-click Install-Photomode.ps1 and choose Run with PowerShell. Paste the path when prompted and press Enter.",
-      "Once the installer confirms Photo Mode is enabled, launch the demo through Steam and load a playable scene."
+      "Close the game and extract the ZIP into a new folder outside the game.",
+      "In Steam, right-click EXODUS Demo and choose Manage → Browse local files.",
+      "Open AE → Binaries → Win64. If you see ue4ss, dwmapi.dll or a disabled loader, stop and check README.txt before updating.",
+      "Open “Game files” in the download. Copy the ue4ss folder and dwmapi.dll next to Exodus-Win64-Shipping.exe.",
+      "Launch the demo through Steam, load a playable scene and press F8."
     ],
     "compatibility": "For EXODUS Demo on Steam, build 26657393 only. The full game and other builds are unsupported.",
-    "controls": "Press F8 to open or close Photo Mode, P to switch to portrait and F6 to save a PNG. On a controller, tap Menu or Options to open Photo Mode."
+    "controls": "Press F8 to open or close Photo Mode, P to switch to portrait and F6 to save a PNG. On a controller, tap Menu or Options to open Photo Mode.",
+    "updated": "2026-12-23"
   },
   {
     "id": "phantom-blade-zero",
