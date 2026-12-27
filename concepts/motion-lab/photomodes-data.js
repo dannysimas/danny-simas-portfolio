@@ -35,12 +35,12 @@ export default [
       "PHANTOM",
       "BLADE ZERO"
     ],
-    "downloadUrl": "https://www.dropbox.com/scl/fi/biuh35uq07672fc89n3mc/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview100-Steam-Drag-and-Drop.zip?rlkey=n3wr4h4wz9fqm3xxgq2g8hsiv&dl=1",
+    "downloadUrl": "https://www.dropbox.com/scl/fi/y3rmev7qxr8f63befectg/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview101-Steam-Drag-and-Drop.zip?rlkey=weoq88sz4jh6gkj2lcl32gt7q&dl=1",
     "preview": "/images/photomodes/phantom-blade-zero.jpg",
     "version": "0.5.0",
-    "build": "0.5.0-preview100",
+    "build": "0.5.0-preview101",
     "uploaded": "2026-11-21",
-    "updated": "2026-12-23",
+    "updated": "2026-12-27",
     "platform": "Windows / Steam",
     "requirements": [
       "Includes UE4SS. No separate loader or ReShade installation is needed.",

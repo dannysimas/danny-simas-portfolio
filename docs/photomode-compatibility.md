@@ -1,6 +1,6 @@
 # Photomode compatibility sources
 
-The original six public Dropbox downloads matched their local packages byte for byte on 2026-11-22. The updated EXODUS and Phantom Blade Zero downloads matched their local drag-and-drop packages on 2026-12-23. Compatibility details come from each included README. Verification did not include running the binaries or testing in game.
+The original six public Dropbox downloads matched their local packages byte for byte on 2026-11-22. The EXODUS download matched its local drag-and-drop package on 2026-12-23. The Phantom Blade Zero Preview 101 download matched its release checksum on 2026-12-27. Compatibility details come from each included README. Verification did not include running the binaries or testing in game.
 
 Update `concepts/motion-lab/photomodes-data.js` and its Portuguese translations whenever a shared ZIP changes. Preserve distinctions between tested platforms, expected compatibility and unverified behavior. Do not infer a game build or testing date from the ZIP filename or filesystem timestamps.
 
@@ -16,13 +16,13 @@ Drag-and-drop package, 2026-12-23. Copy the two items inside `Game files` into `
 
 ## Phantom Blade Zero
 
-Package `PBZ/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview100-Steam-Drag-and-Drop.zip`
+Package `PBZ/Phantom-Blade-Zero-Photo-Mode-v0.5.0-preview101-Steam-Drag-and-Drop.zip`
 
-SHA-256 `a47acfed6282734b11d6ab3c776ee5ac62b6ef69a88c0141add93bd7bfe3c63b`
+SHA-256 `22d2b9455c3aa31b34e3d9426ff00c6082577f6ac99a505944290f60fbc39671`
 
-`README.txt` covers v0.5.0-preview100 for Windows and Steam build 26936481 / CL-304629_JKS-17496.
+`README.txt` covers v0.5.0-preview101 for Windows and Steam build 26936481 / CL-304629_JKS-17496.
 
-Drag-and-drop package, 2026-12-23. Copy the two items inside `Game files` into `platform/steam` beside `PBZ.exe`. The 120 runtime files match the tested installation. The public Dropbox ZIP matched the local release checksum.
+Drag-and-drop package, 2026-12-27. Copy the two items inside `Game files` into `platform/steam` beside `PBZ.exe`. The 120 runtime files match the tested installation. The public Dropbox ZIP matched the local release checksum.
 
 ## Kingdom Hearts 3
 
