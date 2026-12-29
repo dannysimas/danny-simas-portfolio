@@ -9,7 +9,6 @@ const regions = [
   ['.work-stage', '02', 'work'],
   ['.wallpaper-callout', '', 'compact'],
   ['.collaborate', '03', 'section', 'pair'],
-  ['.audience', '', 'markers'],
   ['.partners', '04', 'section', 'pair'],
   ['.recognition', '', 'markers', 'left'],
   ['.social-section', '', 'markers'],

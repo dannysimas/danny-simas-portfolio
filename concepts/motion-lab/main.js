@@ -13,11 +13,10 @@ const content=localizeContent(sourceContent,language);
 if(location.hash==='#photomodes')location.replace(new URL('./photomodes/',location.href));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const {folders,collabs,stats,faqs,socials,about,media}=content;
+const {folders,collabs,faqs,socials,about,media}=content;
 const track=$('.track'), gallery=$('.gallery-window'), work=$('.work'), intro=$('.intro'), hero=$('.hero-art'), copy=$('.hero-copy'), caption=$('.hero-caption'), statement=$('.statement');
 track.innerHTML=folders.map(f=>`<button class="piece" type="button" aria-label="${escape(t('Explore {game} collection, {count} images',{game:f.title,count:formatNumber(f.images.length)}))}"><span class="art-image"><img src="${f.images[0].thumb}" alt="${escape(t('{game} artwork by Danny Simas',{game:f.title}))}" loading="lazy" draggable="false"><span class="view-art">${t('Explore collection')}</span><span class="piece-count">${t('{count} images',{count:formatNumber(f.images.length)})}</span></span><span class="art-caption"><strong>${escape(f.title)}</strong><span>${escape(f.type)}</span></span></button>`).join('');
 $('#about-copy').innerHTML=about.map(p=>`<p class="description">${escape(p)}</p>`).join('');
-$('.stats-grid').innerHTML=stats.map(([value,label,icon],i)=>`<div class="stat reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg><p ${i===0?'aria-label="'+t('80K+')+'"':''}><span ${i===0?'id="audience-count" aria-hidden="true"':''}>${value}</span></p><span>${escape(label)}</span></div>`).join('');
 $('.partner-filters').innerHTML=[t('All partners'),...collabs.map(x=>x[0])].map((label,i)=>`<button aria-pressed="${i===0}" data-filter="${i-1}">${escape(label)}</button>`).join('');
 $('.partner-groups').innerHTML=collabs.map(([title,items],i)=>`<div class="partner-group" data-group="${i}"><h3>${escape(title)}</h3><div>${items.map(item=>`<span>${escape(item)}</span>`).join('')}</div></div>`).join('');
 $('.media-grid').innerHTML=media.slice(1).map(([title,items])=>`<div class="media-item reveal"><h3>${escape(title)}</h3><ul>${items.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></div>`).join('');
@@ -49,7 +48,6 @@ pieces.forEach((piece,index)=>{piece.addEventListener('click',()=>{if(dragged){d
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});$$('.reveal').forEach(el=>observer.observe(el));
 $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{const selected=Number(button.dataset.filter);$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$$('[data-group]').forEach(group=>group.hidden=selected!==-1&&Number(group.dataset.group)!==selected);measure()}));
 $$('.faq-list details').forEach(el=>el.addEventListener('toggle',measure));
-const statObserver=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;statObserver.disconnect();if(reduced)return;const start=performance.now();function count(now){const p=clamp((now-start)/1500);$('#audience-count').textContent=t('{count}K+',{count:Math.round(80*(1-Math.pow(1-p,3)))});if(p<1&&!reduced)requestAnimationFrame(count);else $('#audience-count').textContent=t('80K+')}requestAnimationFrame(count)},{threshold:.4});statObserver.observe($('.audience'));
 const collection=$('#collection'),viewer=$('#viewer'),menu=$('#site-menu');let folderIndex=0,imageIndex=0,collectionTrigger=null,imageTrigger=null,menuTrigger=null;
 function lock(){document.body.classList.toggle('modal-open',!!$('dialog[open]'))}
 function renderCollection(index){folderIndex=index;const f=folders[index];$('#collection-title').textContent=f.title;$('#collection-meta').textContent=`${f.type} · ${t('{count} images',{count:formatNumber(f.images.length)})}`;
