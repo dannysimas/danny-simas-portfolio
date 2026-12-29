@@ -317,6 +317,8 @@ for (const lang of ['en', 'pt-BR']) {
     const link = section.querySelector('a');
     assert.equal(link.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}`);
     assert.equal(link.textContent, lang === 'pt-BR' ? 'Conheça a consultoria' : 'Explore consulting');
+    assert.ok(link.classList.contains('signature-cta'));
+    assert.equal(link.querySelector('.signature-arrow path').getAttribute('d'), 'M6 42 42 6M6 6h36v36');
     assert.equal(section.querySelector('h2').textContent, lang === 'pt-BR' ? 'APERFEIÇOE O MODO FOTO.' : 'BUILD A BETTER PHOTO MODE.');
   });
 
@@ -331,6 +333,10 @@ for (const lang of ['en', 'pt-BR']) {
     const contact = document.querySelectorAll('main .solid-link');
     assert.equal(contact.length, 2);
     for (const link of contact) assert.equal(link.href, `https://dannysimas.com/?lang=${lang}#contact`);
+    for (const link of contact) {
+      assert.ok(link.classList.contains('signature-cta'));
+      assert.equal(link.querySelector('.signature-arrow path').getAttribute('d'), 'M6 42 42 6M6 6h36v36');
+    }
     const meta = property => document.querySelector(`meta[property="${property}"]`).content;
     assert.equal(meta('og:title'), document.title);
     assert.equal(meta('og:description'), document.querySelector('meta[name="description"]').content);
