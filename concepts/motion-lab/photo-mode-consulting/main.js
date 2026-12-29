@@ -133,3 +133,39 @@ for (const slider of controls.querySelectorAll('input')) {
   update();
 }
 controls.hidden = false;
+
+// Reveal studio content just once as it enters the viewport. Keep content
+// readable if observers are unavailable, and immediately expose focused items.
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const groups = [
+    ['.studio-press', 0],
+    ['.prototype', 120],
+    ['.review > .eyebrow, .review > .studio-columns > div', 0],
+    ['.review-steps li', 90],
+    ['.sample-heading, .framing-study, .sample-notes', 80],
+    ['.design-support', 0],
+    ['.evidence > .eyebrow, .evidence .studio-columns > div', 100],
+    ['.bio > *, .studio-contact > *', 80],
+  ];
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('studio-revealed');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .03, rootMargin: '0px 0px -3% 0px'});
+  const targets = [];
+  for (const [selector, stagger] of groups) {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.style.setProperty('--studio-delay', Math.min(index * stagger, 240) + 'ms');
+      element.classList.add('studio-motion-target');
+      targets.push(element);
+      observer.observe(element);
+    });
+  }
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    observer.disconnect();
+    targets.forEach(element => element.classList.add('studio-revealed'));
+  });
+}
