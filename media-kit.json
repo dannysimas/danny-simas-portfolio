@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-29",
+  "totalFollowers": 82900,
+  "instagramFollowers": 71000,
+  "accountsReached": 3400000,
+  "engagementRate": 7.7,
+  "accountsEngaged": 450700,
+  "impressions": 3600000,
+  "topAge": "25–34",
+  "topAgeShare": 51.6,
+  "maleShare": 84.3,
+  "femaleShare": 15.7,
+  "countries": [
+    {
+      "code": "BR",
+      "share": 14.9
+    },
+    {
+      "code": "US",
+      "share": 11
+    },
+    {
+      "code": "FR",
+      "share": 5.6
+    },
+    {
+      "code": "MX",
+      "share": 5.5
+    },
+    {
+      "code": "IT",
+      "share": 4.6
+    },
+    {
+      "code": "IN",
+      "share": 4.5
+    }
+  ]
+}
