@@ -262,7 +262,7 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(advance, undefined);
   });
 
-  test(`${lang}: featured recognition has two featured artwork cards, eight evidence links and four studio notes`, () => {
+  test(`${lang}: featured recognition has two featured artwork cards, nine evidence links and four studio notes`, () => {
     const {document} = pageContext('index.html', lang);
     const section = document.querySelector('#recognition');
     const cards = [...section.querySelectorAll('.recognition-feature')];
@@ -277,6 +277,7 @@ for (const lang of ['en', 'pt-BR']) {
       'https://www.halowaypoint.com/news/spotlight-august-7-2026',
       'https://www.instagram.com/p/Dg78OEmGsGF/',
       'https://www.instagram.com/p/DhGLjpFAOJk/',
+      'https://www.instagram.com/p/Dha027hiRIL/?img_index=1',
       'https://www.instagram.com/p/DX94obbTfRk/'
     ]);
     for (const a of section.querySelectorAll('a[target="_blank"]')) {
@@ -615,7 +616,7 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(talents[0].querySelector('.eyebrow').textContent, translate('Instagram Collaborations', {}, lang));
     assert.equal(talents[1].querySelector('.eyebrow').textContent, translate('Commissioned Artwork / May 2026', {}, lang));
     assert.deepEqual(talents.map(card => [...card.querySelectorAll('footer a')].map(link => link.getAttribute('href'))), [
-      ['https://www.instagram.com/p/Dg78OEmGsGF/','https://www.instagram.com/p/DhGLjpFAOJk/'],
+      ['https://www.instagram.com/p/Dg78OEmGsGF/','https://www.instagram.com/p/DhGLjpFAOJk/','https://www.instagram.com/p/Dha027hiRIL/?img_index=1'],
       ['https://www.instagram.com/p/DX94obbTfRk/']
     ]);
 
