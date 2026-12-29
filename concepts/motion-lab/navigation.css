@@ -113,11 +113,10 @@ header #menu-toggle:focus-visible{clip-path:none}
 
 /* The custom vector wordmark replaces only the header brand. */
 header > .brand{flex:0 0 auto;min-width:0;gap:0}
-header > .brand::before{display:block;content:'';flex:0 0 5px;width:5px;height:26px;margin-right:9px;background:linear-gradient(var(--cyan),var(--violet));transform:skew(-14deg)}
+header > .brand::before{display:none;content:none}
 header > .brand > .brand-mark{display:block;width:clamp(145px,8.5vw,310px);height:auto;max-width:100%;filter:drop-shadow(0 2px 8px #0009)}
 @media(max-width:700px){
-  header > .brand{width:calc(clamp(125px,36vw,165px) + 10px);max-width:100%}
-  header > .brand::before{flex-basis:3px;width:3px;height:23px;margin-right:7px}
+  header > .brand{width:clamp(125px,36vw,165px);max-width:100%}
   header > .brand > .brand-mark{width:100%;flex:1 1 auto;min-width:0}
 }
 @media(min-width:701px) and (max-width:900px){
