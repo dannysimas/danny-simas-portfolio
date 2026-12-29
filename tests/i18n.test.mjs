@@ -605,7 +605,9 @@ for (const lang of ['en', 'pt-BR']) {
     run('main.js');
     assert.equal(document.querySelector('.menu-text').textContent, translate('Selected work', {}, lang));
     const vaultLink = document.querySelector('.archive-footer .archive-vault-link');
-    assert.equal(vaultLink.getAttribute('href'), './wallpapers/');
+    const vaultUrl = new URL(vaultLink.getAttribute('href'), 'https://dannysimas.com/');
+    assert.equal(vaultUrl.pathname, '/wallpapers/');
+    assert.equal(vaultUrl.searchParams.get('lang'), lang);
     assert.equal(vaultLink.textContent.trim(), translate('Wallpaper Vault', {}, lang));
     assert.equal(document.querySelectorAll('.wallpaper-callout').length, 0);
     assert.equal(document.querySelectorAll('.language-switch').length, 2);
