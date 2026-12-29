@@ -54,5 +54,10 @@
       "destination": "/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "media-kit-data": false
+    }
+  }
 }

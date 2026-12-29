@@ -1,4 +1,5 @@
 import './navigation.js';
+import './media-kit.js';
 import './analytics.js';
 import './graphic-details.js';
 import {setupHeroStack} from './hero-stack.js';
@@ -19,7 +20,7 @@ $('#about-copy').innerHTML=about.map(p=>`<p class="description">${escape(p)}</p>
 $('.stats-grid').innerHTML=stats.map(([value,label,icon],i)=>`<div class="stat reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg><p ${i===0?'aria-label="'+t('80K+')+'"':''}><span ${i===0?'id="audience-count" aria-hidden="true"':''}>${value}</span></p><span>${escape(label)}</span></div>`).join('');
 $('.partner-filters').innerHTML=[t('All partners'),...collabs.map(x=>x[0])].map((label,i)=>`<button aria-pressed="${i===0}" data-filter="${i-1}">${escape(label)}</button>`).join('');
 $('.partner-groups').innerHTML=collabs.map(([title,items],i)=>`<div class="partner-group" data-group="${i}"><h3>${escape(title)}</h3><div>${items.map(item=>`<span>${escape(item)}</span>`).join('')}</div></div>`).join('');
-$('.media-grid').innerHTML=media.map(([title,items])=>`<div class="media-item reveal"><h3>${escape(title)}</h3><ul>${items.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></div>`).join('');
+$('.media-grid').innerHTML=media.slice(1).map(([title,items])=>`<div class="media-item reveal"><h3>${escape(title)}</h3><ul>${items.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></div>`).join('');
 $('.faq-list').innerHTML=faqs.map(({question,answer},i)=>`<details ${i===0?'open':''}><summary>${escape(question)}<span aria-hidden="true">+</span></summary><div><p>${escape(answer)}</p></div></details>`).join('');
 $$('.social-links').forEach(el=>el.innerHTML=socials.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}">${el.classList.contains('social-icons')?socialIcons[name]:name}</a>`).join(''));
 const pieces=$$('.piece'),floats=$$('.floater'),wordHeading=statement.querySelector('h2'),words=wordHeading.textContent.split(' ');
