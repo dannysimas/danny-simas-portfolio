@@ -60,7 +60,7 @@ body.reduced .statement h2 span:nth-last-child(-n+2){color:var(--violet);-webkit
 .archive-footer#wallpaper-downloads{display:flex;justify-content:space-between;align-items:center;gap:clamp(20px,3vw,72px);margin:0 6vw clamp(36px,2.4vw,90px);padding:18px 0 12px}
 .archive-footer .archive-note{padding:0;margin:0;max-width:950px;min-width:0;font-size:.875rem;line-height:1.7;color:#969dae}
 /* Match the hero's angled, two-layer poster buttons on a smaller scale. */
-.archive-vault{position:relative;isolation:isolate;flex:0 0 auto;max-width:100%;padding:clamp(10px,.75vw,26px) clamp(18px,1.18vw,44px) clamp(10px,.85vw,30px);margin:0 14px 12px 0;text-align:left;transform:rotate(-4deg);color:#080b10;transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.archive-vault{position:relative;isolation:isolate;flex:0 0 auto;max-width:100%;padding:clamp(10px,.75vw,26px) clamp(18px,1.18vw,44px) clamp(10px,.85vw,30px);margin:0 clamp(14px,.95vw,40px) 12px 0;text-align:left;transform:rotate(-4deg);color:#080b10;transition:transform .35s cubic-bezier(.2,.75,.2,1)}
 .archive-vault::before,.archive-vault::after{content:'';position:absolute;inset:0;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .archive-vault::before{z-index:-2;background:var(--violet);transform:translate(clamp(7px,.68vw,24px),clamp(8px,.7vw,24px)) rotate(3deg);transition:transform .35s}
 .archive-vault::after{z-index:-1;background:var(--cyan)}
@@ -71,5 +71,5 @@ body.reduced .statement h2 span:nth-last-child(-n+2){color:var(--violet);-webkit
 .archive-vault:hover,.archive-vault:focus-within{transform:rotate(-2deg) translateY(-3px)}
 .archive-vault:hover::before,.archive-vault:focus-within::before{transform:translate(clamp(9px,.75vw,28px),clamp(10px,.8vw,28px)) rotate(4deg)}
 .archive-vault-link:hover svg{transform:translate(2px,-2px)}
-@media(max-width:700px){.work-foot .track-progress{flex-basis:64px;min-width:35px}.archive-footer#wallpaper-downloads{margin:0 7vw 30px;padding:6px 0 12px;align-items:flex-start;flex-direction:column;gap:22px}.archive-vault{margin-left:4px;padding:10px 16px 12px}.archive-vault-link{font-size:clamp(1.65rem,6.5vw,2.2rem);gap:.35em}.archive-vault::before{transform:translate(8px,8px) rotate(3deg)}}
+@media(max-width:700px){.work-foot .track-progress{flex-basis:64px;min-width:35px}.archive-footer#wallpaper-downloads{margin:0 7vw 30px;padding:6px 0 12px;align-items:flex-start;flex-direction:column;gap:22px}.archive-vault{margin-left:4px;max-width:calc(100% - 22px);padding:10px 16px 12px}.archive-vault-link{font-size:clamp(1.65rem,6.5vw,2.2rem);gap:.35em;white-space:normal}.archive-vault::before{transform:translate(8px,8px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.archive-vault,.archive-vault::before,.archive-vault-link svg{transition:none}.archive-vault:hover,.archive-vault:focus-within{transform:rotate(-4deg)}.archive-vault-link:hover svg{transform:none}}
