@@ -176,3 +176,63 @@
   .recognition-feature,
   .recognition-art img { transition: none; transform: none; }
 }
+
+
+/* Talent recognition: preserve full portrait artwork next to an accurate credit. */
+.recognition-talent-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--recognition-gap);
+}
+.recognition-talent {
+  display: grid; grid-template-columns: clamp(125px, 10.6vw, 412px) minmax(0, 1fr);
+  min-width: 0; overflow: hidden; background: #101219;
+  border: 1px solid var(--line); border-top: 2px solid var(--violet);
+}
+.talent-art {
+  margin: 0; aspect-ratio: 9 / 16; align-self: start;
+  overflow: hidden; background: #0b0d13;
+}
+.talent-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.talent-copy {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--recognition-inset); min-width: 0;
+}
+#recognition .talent-copy .eyebrow {
+  color: var(--violet); font-size: clamp(.72rem, .8vw, 1.6rem) !important;
+  letter-spacing: .09em; text-transform: uppercase; line-height: 1.45;
+}
+.talent-copy h4 {
+  font: 700 clamp(2rem, 3vw, 7.25rem)/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase; letter-spacing: -.01em;
+  margin: .35em 0; color: var(--white); overflow-wrap: anywhere;
+}
+.talent-copy > p:not(.eyebrow) {
+  color: var(--muted); font-size: var(--reading-body, 1.1rem);
+  line-height: 1.55; margin: 0 0 1.1em;
+}
+.talent-footer {
+  display: flex; gap: .6em; flex-wrap: wrap; justify-content: flex-start; align-items: center;
+  border-top: 1px solid var(--line); padding-top: 1em; margin-top: auto;
+  color: var(--violet); font-size: var(--reading-label, .85rem);
+  font-weight: 600; text-transform: uppercase;
+}
+.talent-footer a {
+  display: inline-flex; gap: .4em; align-items: center; min-height: 44px;
+  padding: .5em .85em; border-radius: 3px; background: #151923;
+  border: 1px solid #34394c; color: var(--violet); text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+.talent-footer a:hover { border-color: var(--violet); background: #1b1d2d; }
+@media (max-width: 1050px) {
+  .recognition-talent-grid { grid-template-columns: minmax(0, 1fr); }
+  .recognition-talent { grid-template-columns: clamp(140px, 23vw, 220px) minmax(0, 1fr); }
+  .talent-copy h4 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+}
+@media (max-width: 480px) {
+  .recognition-talent { grid-template-columns: minmax(0, 1fr); }
+  .talent-art { width: 100%; max-width: 230px; justify-self: center; margin-top: 16px; }
+  .talent-copy { padding: 18px; }
+  .talent-copy h4 { font-size: clamp(2rem, 8vw, 2.5rem); }
+  .talent-footer a { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .talent-footer a { transition: none; } }
