@@ -101,3 +101,21 @@ View visitors, page views, traffic sources, and popular pages in the Vercel proj
 Google Analytics 4 is optional: set the public `VITE_GOOGLE_ANALYTICS_ID` (`G-...`) in the Vercel production environment and rebuild. Without a valid ID, its script and cookie-choice panel remain disabled. The same production hostname guard applies to both integrations.
 
 Google's script loads only after a visitor allows analytics cookies, or when that visitor has a saved allow choice. The EN/PT-BR panel and footer's Analytics preferences button let visitors decline or change their choice. Declining after acceptance disables the Google tag and clears this integration's `ds_ga` cookies. Advertising consent stays denied, Google signals and ad personalization are disabled, and no custom comment/form payloads are sent. The site adds no custom GA events; enhanced measurement is managed in the Google property. Vercel's cookie-free analytics continues independently. Verify the live Google connection in GA4 Realtime after accepting analytics on the public site.
+
+## Public media kit metrics
+
+The native dashboard uses the rounded aggregate numbers already visible at
+https://beacons.ai/dannysimas/mediakit. The bundled snapshot is the offline
+fallback. The same-origin GET /api/media-kit endpoint retrieves only the
+validated public metrics from media-kit.json on the media-kit-data branch,
+caching successful responses for five minutes. When the feed is unavailable or
+invalid, the page preserves its last bundled snapshot with the original
+source update date. It never invents figures or labels old data as current.
+
+Update only media-kit.json on the media-kit-data branch with a complete verified
+snapshot from the public kit. The asOf field is the date Beacons says the
+Instagram data was updated, not the date the updater happened to run. This
+branch is excluded from automatic Vercel deployments; do not merge it into
+main. Keep the snapshot limited to public aggregate figures, never private
+analytics, access tokens or identifying account data. The owner can disable
+scheduled collection independently of the website.

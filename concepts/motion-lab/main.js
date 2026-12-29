@@ -1,4 +1,5 @@
 import './navigation.js';
+import './media-kit.js';
 import './analytics.js';
 import './graphic-details.js';
 import {setupHeroStack} from './hero-stack.js';
@@ -12,14 +13,37 @@ const content=localizeContent(sourceContent,language);
 if(location.hash==='#photomodes')location.replace(new URL('./photomodes/',location.href));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const {folders,collabs,stats,faqs,socials,about,media}=content;
+const {folders,collabs,faqs,socials,about,media}=content;
 const track=$('.track'), gallery=$('.gallery-window'), work=$('.work'), intro=$('.intro'), hero=$('.hero-art'), copy=$('.hero-copy'), caption=$('.hero-caption'), statement=$('.statement');
 track.innerHTML=folders.map(f=>`<button class="piece" type="button" aria-label="${escape(t('Explore {game} collection, {count} images',{game:f.title,count:formatNumber(f.images.length)}))}"><span class="art-image"><img src="${f.images[0].thumb}" alt="${escape(t('{game} artwork by Danny Simas',{game:f.title}))}" loading="lazy" draggable="false"><span class="view-art">${t('Explore collection')}</span><span class="piece-count">${t('{count} images',{count:formatNumber(f.images.length)})}</span></span><span class="art-caption"><strong>${escape(f.title)}</strong><span>${escape(f.type)}</span></span></button>`).join('');
 $('#about-copy').innerHTML=about.map(p=>`<p class="description">${escape(p)}</p>`).join('');
-$('.stats-grid').innerHTML=stats.map(([value,label,icon],i)=>`<div class="stat reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg><p ${i===0?'aria-label="'+t('80K+')+'"':''}><span ${i===0?'id="audience-count" aria-hidden="true"':''}>${value}</span></p><span>${escape(label)}</span></div>`).join('');
-$('.partner-filters').innerHTML=[t('All partners'),...collabs.map(x=>x[0])].map((label,i)=>`<button aria-pressed="${i===0}" data-filter="${i-1}">${escape(label)}</button>`).join('');
-$('.partner-groups').innerHTML=collabs.map(([title,items],i)=>`<div class="partner-group" data-group="${i}"><h3>${escape(title)}</h3><div>${items.map(item=>`<span>${escape(item)}</span>`).join('')}</div></div>`).join('');
-$('.media-grid').innerHTML=media.map(([title,items])=>`<div class="media-item reveal"><h3>${escape(title)}</h3><ul>${items.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></div>`).join('');
+const partnerMarks = {
+  'Rogue Factor': ['rogue.png','standard'],
+  'Myrkur Games': ['myrkur.svg','myrkur','Myrkur Games'],
+  'Nekki': ['nekki.svg','standard'],
+  'One More Level': ['oml.svg','tall'],
+  'The Coalition': ['coalition.svg','wide'],
+  'PLAION': ['plaion.png','standard'],
+  'Deep Silver': ['deepsilver.png','tall'],
+  'Focus Entertainment': ['focus.svg','wide'],
+  'Fictions, Inc.': ['fictions.svg','wide'],
+  'Razer': ['razer.png','standard'],
+  'GameSir': ['gamesir.png','standard'],
+  'JMGO': ['jmgo.png','standard'],
+  'Hbada': ['hbada.svg','standard'],
+  'Uperfect': ['uperfect.png','standard'],
+  'NothingProjector': ['nothingprojector.png','standard'],
+  'IO Interactive Partner Program': ['ioi.svg','program','Partner Program'],
+  'Deep Silver Creator Collective': ['deepsilver.png','program','Creator Collective'],
+  'Keymailer': ['keymailer.png','program','Creator Platform'],
+};
+$('.partner-groups').innerHTML=collabs.map(([title,items],i)=>`<div class="partner-group reveal"><div class="partner-category"><span class="partner-index" aria-hidden="true">${String(i+1).padStart(2,'0')} /</span><h3>${escape(title)}</h3></div><ul class="partner-tiles" style="--partner-count:${items.length}">${items.map(item=>{
+  const mark=partnerMarks[item];
+  if(!mark)return `<li class="partner-tile"><span class="partner-caption">${escape(item)}</span></li>`;
+  const [file,variant,caption]=mark;
+  return `<li class="partner-tile partner-tile--${variant}"><img src="/images/partners/${file}" alt="${escape(item)}" loading="lazy" decoding="async">${caption?`<span class="partner-caption" aria-hidden="true">${escape(t(caption))}</span>`:''}</li>`;
+}).join('')}</ul></div>`).join('');
+$('.media-grid').innerHTML=media.slice(1).map(([title,items])=>`<div class="media-item reveal"><h3>${escape(title)}</h3><ul>${items.map(item=>`<li>${escape(item)}</li>`).join('')}</ul></div>`).join('');
 $('.faq-list').innerHTML=faqs.map(({question,answer},i)=>`<details ${i===0?'open':''}><summary>${escape(question)}<span aria-hidden="true">+</span></summary><div><p>${escape(answer)}</p></div></details>`).join('');
 $$('.social-links').forEach(el=>el.innerHTML=socials.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}" title="${name}">${el.classList.contains('social-icons')?socialIcons[name]:name}</a>`).join(''));
 const pieces=$$('.piece'),floats=$$('.floater'),wordHeading=statement.querySelector('h2'),words=wordHeading.textContent.split(' ');
@@ -46,9 +70,7 @@ window.addEventListener('pointermove',e=>{if(drag){const d=e.clientX-drag.x;if(M
 window.addEventListener('pointerup',()=>{drag=null});window.addEventListener('pointercancel',()=>{drag=null});window.addEventListener('scroll',()=>{target=scrollY;tick()},{passive:true});window.addEventListener('resize',measure,{passive:true});
 pieces.forEach((piece,index)=>{piece.addEventListener('click',()=>{if(dragged){dragged=false;return}openCollection(index)});piece.addEventListener('pointermove',e=>{if(reduced||mobile||drag)return;const r=piece.getBoundingClientRect();piece.style.setProperty('--tx',`${((e.clientX-r.left)/r.width-.5)*7}deg`);piece.style.setProperty('--ty',`${-((e.clientY-r.top)/r.height-.5)*5}deg`)});piece.addEventListener('pointerleave',()=>{piece.style.setProperty('--tx','0deg');piece.style.setProperty('--ty','0deg')})});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});$$('.reveal').forEach(el=>observer.observe(el));
-$$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{const selected=Number(button.dataset.filter);$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));$$('[data-group]').forEach(group=>group.hidden=selected!==-1&&Number(group.dataset.group)!==selected);measure()}));
 $$('.faq-list details').forEach(el=>el.addEventListener('toggle',measure));
-const statObserver=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;statObserver.disconnect();if(reduced)return;const start=performance.now();function count(now){const p=clamp((now-start)/1500);$('#audience-count').textContent=t('{count}K+',{count:Math.round(80*(1-Math.pow(1-p,3)))});if(p<1&&!reduced)requestAnimationFrame(count);else $('#audience-count').textContent=t('80K+')}requestAnimationFrame(count)},{threshold:.4});statObserver.observe($('.audience'));
 const collection=$('#collection'),viewer=$('#viewer'),menu=$('#site-menu');let folderIndex=0,imageIndex=0,collectionTrigger=null,imageTrigger=null,menuTrigger=null;
 function lock(){document.body.classList.toggle('modal-open',!!$('dialog[open]'))}
 function renderCollection(index){folderIndex=index;const f=folders[index];$('#collection-title').textContent=f.title;$('#collection-meta').textContent=`${f.type} · ${t('{count} images',{count:formatNumber(f.images.length)})}`;

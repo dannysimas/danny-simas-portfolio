@@ -419,7 +419,8 @@ export default {
         "GameSir",
         "JMGO",
         "Hbada",
-        "Uperfect"
+        "Uperfect",
+        "NothingProjector"
       ]
     ],
     [

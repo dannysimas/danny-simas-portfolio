@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=path.resolve('dist');
 function exists(url){const clean=url.split(/[?#]/)[0];const file=path.resolve(root,'.'+clean);assert.ok(file.startsWith(root+path.sep),'Asset must stay in the build');assert.ok(fs.existsSync(file),'Missing built file: '+url)}
-const pages=['index.html','wallpapers/index.html','photomodes/index.html','photo-mode-consulting/index.html'];
+const pages=['index.html','wallpapers/index.html','photomodes/index.html','photo-mode-consulting/index.html','case-studies/gears-of-war-e-day/index.html'];
 for(const page of pages){
  const html=fs.readFileSync(path.join(root,page),'utf8');
  assert.ok(!/noindex|127\.0\.0\.1|localhost/.test(html),'Development metadata in '+page);

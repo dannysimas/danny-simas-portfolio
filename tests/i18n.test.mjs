@@ -12,7 +12,7 @@ import {languageKey, languageUrl, normalizeLanguage, resolveLanguage, translate,
 
 const root = new URL('../concepts/motion-lab/', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
-const pages = ['index.html', 'wallpapers/index.html', 'photomodes/index.html', 'photo-mode-consulting/index.html'];
+const pages = ['index.html', 'wallpapers/index.html', 'photomodes/index.html', 'photo-mode-consulting/index.html', 'case-studies/gears-of-war-e-day/index.html'];
 const unchanged = new Set(['DANNY', 'SIMAS', 'SIMAS.', 'DANNY SIMAS', 'Danny Simas', 'Menu', 'CLAIR OBSCUR: EXPEDITION 33', '@dannysimas', 'EXODUS', 'Phantom Blade Zero']);
 
 test('explicit language wins; saved choice and disabled storage have predictable fallbacks', () => {
@@ -262,27 +262,52 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(advance, undefined);
   });
 
-  test(`${lang}: featured recognition has two real artwork cards, five evidence links and four studio notes`, () => {
+  test(`${lang}: featured recognition has two featured artwork cards, nine evidence links and four studio notes`, () => {
     const {document} = pageContext('index.html', lang);
     const section = document.querySelector('#recognition');
     const cards = [...section.querySelectorAll('.recognition-feature')];
     assert.equal(cards.length, 2);
     assert.deepEqual(cards.map(card => card.querySelector('img').getAttribute('src')), ['/images/recognition/gears-of-war-e-day.webp', '/images/recognition/phantom-blade-zero.webp']);
     assert.equal(section.querySelectorAll('.recognition-entry').length, 4);
-    assert.deepEqual([...section.querySelectorAll('a')].map(link => link.href), [
+    assert.deepEqual([...section.querySelectorAll('a[target="_blank"]')].map(link => link.href), [
       'https://x.com/GearsofWar/status/2119876369844961421',
       'https://www.gamersky.com/news/202611/2243536.shtml',
       'https://www.ali213.net/news/html/2026-11/1053383.html',
       'https://x.com/dannysimass/status/2136910039390486762',
-      'https://www.halowaypoint.com/news/spotlight-august-7-2026'
+      'https://www.halowaypoint.com/news/spotlight-august-7-2026',
+      'https://www.instagram.com/p/Dg78OEmGsGF/',
+      'https://www.instagram.com/p/DhGLjpFAOJk/',
+      'https://www.instagram.com/p/Dha027hiRIL/?img_index=1',
+      'https://www.instagram.com/p/DX94obbTfRk/'
     ]);
-    for (const a of section.querySelectorAll('a')) {
+    for (const a of section.querySelectorAll('a[target="_blank"]')) {
       assert.equal(a.target, '_blank');
       assert.match(a.rel, /noopener/);
     }
     assert.equal(section.querySelector('h2').textContent.replace(/\s+/g, ' '), lang === 'pt-BR' ? 'IMPRENSA ERECONHECIMENTO.' : 'PRESS &RECOGNITION.');
     assert.ok(!section.textContent.includes('Razer'));
     assert.ok(!section.textContent.includes('S-GAME'));
+  });
+
+  test(`${lang}: studio hero shortcut, case study and editorial press links remain accessible`, () => {
+    const {document: home} = pageContext('index.html', lang, {storageBlocked: true});
+    const shortcut = home.querySelector('.hero-actions .hero-studios');
+    assert.equal(shortcut.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}`);
+    assert.equal(home.querySelector('.hero-actions .hero-explore').hasAttribute('data-open-menu'), true);
+    const caseLink = home.querySelector('.recognition-commission a[href*="case-studies"]');
+    assert.equal(caseLink.href, `https://dannysimas.com/case-studies/gears-of-war-e-day/?lang=${lang}`);
+    const {document: consulting} = pageContext('photo-mode-consulting/index.html', lang, {storageBlocked: true});
+    const press = consulting.querySelector('.studio-press');
+    assert.equal(press.nextElementSibling.id, 'prototypes');
+    assert.deepEqual([...press.querySelectorAll('a')].map(a => a.href), [
+      'https://www.gamersky.com/news/202611/2243536.shtml', 'https://www.ali213.net/news/html/2026-11/1053383.html'
+    ]);
+    assert.ok([...press.querySelectorAll('a')].every(a => a.target === '_blank' && a.rel.includes('noopener')));
+    const {document: study} = pageContext('case-studies/gears-of-war-e-day/index.html', lang, {storageBlocked: true});
+    assert.equal(study.querySelector('.case-back').href, `https://dannysimas.com/?lang=${lang}#recognition`);
+    assert.deepEqual([...study.querySelectorAll('.case-links a[target="_blank"]')].map(a => a.href), ['https://x.com/GearsofWar/status/2119876369844961421', 'https://www.instagram.com/p/DfiFovSPjoo/']);
+    assert.equal(study.querySelector('.case-art img').getAttribute('src'), '/images/recognition/gears-of-war-e-day.webp');
+    assert.equal(study.querySelector('.case-links a[href*="#contact"]').href, `https://dannysimas.com/?lang=${lang}#contact`);
   });
 
   test(`${lang}: the homepage links to consulting directly after collaborations`, () => {
@@ -292,6 +317,8 @@ for (const lang of ['en', 'pt-BR']) {
     const link = section.querySelector('a');
     assert.equal(link.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}`);
     assert.equal(link.textContent, lang === 'pt-BR' ? 'Conheça a consultoria' : 'Explore consulting');
+    assert.ok(link.classList.contains('signature-cta'));
+    assert.equal(link.querySelector('.signature-arrow path').getAttribute('d'), 'M6 42 42 6M6 6h36v36');
     assert.equal(section.querySelector('h2').textContent, lang === 'pt-BR' ? 'APERFEIÇOE O MODO FOTO.' : 'BUILD A BETTER PHOTO MODE.');
   });
 
@@ -306,6 +333,10 @@ for (const lang of ['en', 'pt-BR']) {
     const contact = document.querySelectorAll('main .solid-link');
     assert.equal(contact.length, 2);
     for (const link of contact) assert.equal(link.href, `https://dannysimas.com/?lang=${lang}#contact`);
+    for (const link of contact) {
+      assert.ok(link.classList.contains('signature-cta'));
+      assert.equal(link.querySelector('.signature-arrow path').getAttribute('d'), 'M6 42 42 6M6 6h36v36');
+    }
     const meta = property => document.querySelector(`meta[property="${property}"]`).content;
     assert.equal(meta('og:title'), document.title);
     assert.equal(meta('og:description'), document.querySelector('meta[name="description"]').content);
@@ -579,8 +610,25 @@ for (const lang of ['en', 'pt-BR']) {
     // main.js declares its own content binding from the localized source.
     run('main.js');
     assert.equal(document.querySelector('.menu-text').textContent, translate('Selected work', {}, lang));
+    assert.equal(document.querySelectorAll('.archive-footer a').length, 0);
+    assert.ok(document.querySelector('.archive-footer .archive-note'));
+    assert.equal(document.querySelectorAll('.wallpaper-callout').length, 0);
     assert.equal(document.querySelectorAll('.language-switch').length, 2);
     assert.equal(document.querySelector('.faq-list summary').firstChild.textContent, translate(content.faqs[0].question, {}, lang));
+    assert.equal(document.querySelectorAll('#collabs .partner-group').length,4);
+    assert.equal(document.querySelectorAll('#collabs .partner-tile img').length,18);
+    assert.equal(document.querySelectorAll('#collabs .partner-filters').length,0);
+    assert.ok(document.querySelector('#collabs img[alt="NothingProjector"]'));
+    assert.ok(document.querySelector('#collabs img[alt="IO Interactive Partner Program"]'));
+    const talents = [...document.querySelectorAll('#recognition .recognition-talent')];
+    assert.deepEqual(talents.map(card => card.querySelector('h4').textContent), ['Deborah Ann Woll','Sara Wijayanto']);
+    assert.equal(talents[0].querySelector('.eyebrow').textContent, translate('Instagram Collaborations', {}, lang));
+    assert.equal(talents[1].querySelector('.eyebrow').textContent, translate('Commissioned Artwork / May 2026', {}, lang));
+    assert.deepEqual(talents.map(card => [...card.querySelectorAll('footer a')].map(link => link.getAttribute('href'))), [
+      ['https://www.instagram.com/p/Dg78OEmGsGF/','https://www.instagram.com/p/DhGLjpFAOJk/','https://www.instagram.com/p/Dha027hiRIL/?img_index=1'],
+      ['https://www.instagram.com/p/DX94obbTfRk/']
+    ]);
+
     document.querySelector('.piece').dispatchEvent(new window.Event('click'));
     assert.equal(document.querySelector('#collection-title').textContent, content.folders[0].title);
     assert.match(document.querySelector('#collection-meta').textContent, lang === 'pt-BR' ? /imagens/ : /images/);
