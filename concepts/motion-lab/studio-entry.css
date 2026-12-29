@@ -23,7 +23,7 @@
 .intro .hero-actions .explore-title svg {
   /* Scale with the responsive title, including 4K and portrait monitors. */
   width: .84em; height: .84em;
-  stroke-width: 5.3; transform-origin: center;
+  stroke-width: 4; transform-origin: center;
 }
 .hero-studios {
   position: relative; isolation: isolate; pointer-events: auto;
@@ -103,7 +103,7 @@
   .intro .hero-actions .hero-explore { width: clamp(155px, 43vw, 255px); }
   .intro .hero-actions .explore-surface { padding: 10px 15px; }
   .intro .hero-actions .explore-title { font-size: clamp(32px, 9vw, 48px); gap: 7px; margin: 3px 0 5px; }
-  .intro .hero-actions .explore-title svg { width: clamp(19px, 5vw, 30px); height: auto; scale: 1.1; stroke-width: 4.8; translate: 0; }
+  .intro .hero-actions .explore-title svg { width: clamp(19px, 5vw, 30px); height: auto; scale: 1.1; stroke-width: 4; translate: 0; }
   .intro .hero-actions .explore-eyebrow, .intro .hero-actions .explore-detail { font-size: clamp(8px, 2.3vw, 11px); letter-spacing: .065em; }
   .hero-studios { min-width: 0; }
   .hero-studios::before { transform: translate(7px,7px) rotate(3deg); }
