@@ -40,7 +40,7 @@
 }
 .recognition-description { color: var(--muted); font-size: var(--reading-body, 1rem); line-height: 1.45; margin-bottom: 1.25em; }
 .recognition-feature-footer {
-  display: flex; flex-wrap: wrap; gap: .65em; align-items: center;
+  display: flex; flex-wrap: wrap; gap: .65em; align-items: center; justify-content: flex-start;
   margin-top: auto; padding-top: 1em; border-top: 1px solid var(--line);
   color: var(--recognition-accent); font-size: var(--reading-label, .875rem); font-weight: 600; text-transform: uppercase;
 }

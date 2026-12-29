@@ -154,7 +154,7 @@ export default {
   "Commissioned Work": "Trabalho comissionado",
   "Gears of War: E-Day": "Gears of War: E-Day",
   "Commissioned by The Coalition to celebrate the 20th anniversary of Gears of War.": "Trabalho encomendado pela The Coalition em comemoração aos 20 anos de Gears of War.",
-  "The Coalition / Commissioned Artwork": "The Coalition / Arte comissionada",
+  "Gears of War": "Gears of War",
   "Phantom Blade Zero landscape captured by Danny Simas": "Paisagem de Phantom Blade Zero capturada por Danny Simas",
   "International Press / Nov 2026": "Imprensa internacional / nov. 2026",
   "Phantom Blade Zero Photo Mode": "Modo foto de Phantom Blade Zero",
