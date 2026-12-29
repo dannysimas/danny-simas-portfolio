@@ -109,3 +109,12 @@ header #menu-toggle:focus-visible{clip-path:none}
 .explore-surface,.hero-explore:hover .explore-surface {
   background-image: var(--poster-outline); background-size: 100% 100%; background-repeat: no-repeat;
 }
+
+
+/* Compact wordmark: echo the solid/italic hierarchy of the site's headlines. */
+header > .brand > span {
+  color: var(--violet);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
