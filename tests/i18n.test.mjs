@@ -262,7 +262,7 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(advance, undefined);
   });
 
-  test(`${lang}: featured recognition has two real artwork cards, four evidence links and four studio notes`, () => {
+  test(`${lang}: featured recognition has two real artwork cards, five evidence links and four studio notes`, () => {
     const {document} = pageContext('index.html', lang);
     const section = document.querySelector('#recognition');
     const cards = [...section.querySelectorAll('.recognition-feature')];
@@ -273,7 +273,8 @@ for (const lang of ['en', 'pt-BR']) {
       'https://x.com/GearsofWar/status/2119876369844961421',
       'https://www.gamersky.com/news/202611/2243536.shtml',
       'https://www.ali213.net/news/html/2026-11/1053383.html',
-      'https://x.com/dannysimass/status/2136910039390486762'
+      'https://x.com/dannysimass/status/2136910039390486762',
+      'https://www.halowaypoint.com/news/spotlight-august-7-2026'
     ]);
     for (const a of section.querySelectorAll('a')) {
       assert.equal(a.target, '_blank');
