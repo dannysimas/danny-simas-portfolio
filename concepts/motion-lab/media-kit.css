@@ -1,6 +1,8 @@
 
 /* Editorial Media Kit, rendered in the existing site's cyan/violet design system. */
 #media-kit-stats { scroll-margin-top: calc(var(--site-header-height, 92px) + 24px); }
+/* The anchor target is not a control. Keep the browser's focus ring off the dashboard itself; links retain their keyboard focus styles. */
+#media-kit-stats:focus { outline: none; }
 .media-kit-dashboard { margin-top: clamp(52px, 5vw, 160px); }
 .kit-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:1.5em; margin-bottom:clamp(18px,1.5vw,52px); }
 .kit-heading h3 { font:700 clamp(36px,3.8vw,144px)/.97 'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:-.015em; margin:.25em 0 0; color:var(--white); }
