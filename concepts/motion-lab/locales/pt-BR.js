@@ -202,7 +202,7 @@ export default {
   "Faye & Kratos": "Faye e Kratos",
   "Commissioned Artwork / May 2026": "Arte encomendada / maio de 2026",
   "Sara Wijayanto": "Sara Wijayanto",
-  "Sara commissioned me to create cinematic portrait artwork and shared my work on Instagram with credit.": "Sara me encomendou um retrato cinematográfico e compartilhou meu trabalho no Instagram com os devidos créditos.",
+  "I created this commissioned portrait of Sara Wijayanto. She shared it on Instagram with credit.": "Criei este retrato de Sara Wijayanto sob encomenda. Ela compartilhou a arte no Instagram com os devidos créditos.",
   "View credited post": "Ver publicação com créditos",
   "Official Studio & Platform Recognition": "Reconhecimento de estúdios e plataformas oficiais",
   "Santa Monica Studio": "Santa Monica Studio",

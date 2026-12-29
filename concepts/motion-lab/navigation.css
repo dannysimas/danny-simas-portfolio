@@ -111,10 +111,14 @@ header #menu-toggle:focus-visible{clip-path:none}
 }
 
 
-/* Compact wordmark: echo the solid/italic hierarchy of the site's headlines. */
-header > .brand > span {
-  color: var(--violet);
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: -.025em;
+/* The custom vector wordmark replaces only the header brand. */
+header > .brand{flex:0 0 auto;min-width:0;gap:0}
+header > .brand::before{display:none;content:none}
+header > .brand > .brand-mark{display:block;width:clamp(230px,15vw,540px);height:auto;max-width:100%;filter:drop-shadow(0 2px 8px #0009)}
+@media(max-width:700px){
+  header > .brand{width:clamp(144px,44vw,205px);max-width:100%}
+  header > .brand > .brand-mark{width:100%}
+}
+@media(min-width:701px) and (max-width:900px){
+  header > .brand > .brand-mark{width:210px}
 }
