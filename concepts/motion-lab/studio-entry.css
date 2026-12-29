@@ -62,7 +62,7 @@
 }
 .hero-studios-title svg {
   width: .72em; height: .72em; flex-shrink: 0; fill: none;
-  stroke: currentColor; stroke-width: 4; stroke-linecap: square; stroke-linejoin: miter;
+  stroke: currentColor; stroke-width: 4; stroke-linecap: butt; stroke-linejoin: miter;
   transition: transform .3s;
 }
 .hero-studios-detail {
