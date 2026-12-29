@@ -8,7 +8,7 @@ const extract = name => {
 const factory = source.slice(source.indexOf('function makeGalleryImages'), source.indexOf('const nav'));
 const folders = new Function(factory + '; return folders;')();
 const data = { folders };
-for (const name of ['collabs', 'stats', 'wins']) data[name] = new Function('return ' + extract(name))();
+for (const name of ['collabs', 'stats']) data[name] = new Function('return ' + extract(name))();
 const faqSource = extract('faqs').replace(/\(\s*<>[\s\S]*?<\/ >\s*\)/g, '').replace(/\(\s*<>([\s\S]*?)<\/>\s*\)/g, (_, text) => JSON.stringify(text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()));
 data.faqs = new Function('return ' + faqSource)();
 data.socials = [...extract('socials').matchAll(/\["([^"]+)", "([^"]+)"/g)].map(([, name, url]) => [name, url]);
@@ -20,4 +20,4 @@ for (const folder of folders) for (const image of folder.images) for (const path
   if (!fs.existsSync(new URL('../../public' + path, import.meta.url))) throw new Error('Missing artwork ' + path);
 }
 fs.writeFileSync(new URL('content.js', import.meta.url), '// Derived from src/App.jsx by sync-content.mjs.\nexport default ' + JSON.stringify(data, null, 2) + ';\n');
-console.log('Preserved:', folders.length, 'collections;', folders.reduce((n, f) => n + f.images.length, 0), 'images;', data.collabs.flatMap(x => x[1]).length, 'collaborators;', data.wins.length, 'recognition items;', data.faqs.length, 'FAQs;', data.socials.length, 'social links.');
+console.log('Preserved:', folders.length, 'collections;', folders.reduce((n, f) => n + f.images.length, 0), 'images;', data.collabs.flatMap(x => x[1]).length, 'collaborators;', data.faqs.length, 'FAQs;', data.socials.length, 'social links.');

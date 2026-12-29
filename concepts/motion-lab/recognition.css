@@ -1,0 +1,86 @@
+/* Editorial recognition: featured commission and press, then compact official recognition.
+   Scoped to this section so the rest of the portfolio keeps its existing layout. */
+#recognition {
+  --recognition-gap: clamp(16px, 1.6vw, 56px);
+  --recognition-inset: clamp(18px, 1.65vw, 60px);
+}
+#recognition .section-heading h2 em { white-space: normal; }
+.recognition-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--recognition-gap);
+  align-items: stretch;
+}
+.recognition-feature {
+  --recognition-accent: var(--cyan);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: #101219;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--recognition-accent);
+}
+.recognition-feature.recognition-press { --recognition-accent: var(--violet); }
+.recognition-art { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0c1016; }
+.recognition-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.recognition-number {
+  position: absolute; top: clamp(12px, 1.1vw, 36px); left: clamp(12px, 1.1vw, 36px);
+  display: grid; place-items: center; background: #0a0e17; color: var(--recognition-accent);
+  font-size: var(--reading-control, 1rem); font-weight: 700;
+  min-width: 2.8em; min-height: 2.05em; padding: .25em .45em;
+}
+.recognition-feature-copy { display: flex; flex-direction: column; flex: 1; padding: var(--recognition-inset); min-width: 0; }
+#recognition .recognition-feature .eyebrow { color: var(--recognition-accent); text-transform: uppercase; line-height: 1.5; }
+.recognition-feature h3 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  color: var(--white); font-size: clamp(1.8rem, 2.75vw, 6.4rem);
+  line-height: 1.05; letter-spacing: -.015em; text-transform: uppercase;
+  margin: .55em 0 .28em; overflow-wrap: anywhere;
+}
+.recognition-description { color: var(--muted); font-size: var(--reading-body, 1rem); line-height: 1.45; margin-bottom: 1.25em; }
+.recognition-feature-footer {
+  display: flex; flex-wrap: wrap; gap: .65em; align-items: center;
+  margin-top: auto; padding-top: 1em; border-top: 1px solid var(--line);
+  color: var(--recognition-accent); font-size: var(--reading-label, .875rem); font-weight: 600; text-transform: uppercase;
+}
+.recognition-feature-footer p { min-height: 44px; display: flex; align-items: center; }
+.recognition-feature-footer a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+  color: var(--recognition-accent); background: #151923; border: 1px solid #34394c;
+  min-height: 44px; padding: .5em 1em; border-radius: 3px; text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+.recognition-feature-footer a:hover { border-color: var(--recognition-accent); background: #1b1d2d; }
+#recognition .recognition-subheading { color: var(--cyan); text-transform: uppercase; margin: clamp(34px, 2.8vw, 104px) 0 1.25em; font-weight: 500; }
+.recognition-mentions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--recognition-gap); }
+.recognition-entry {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr);
+  gap: clamp(12px, 1.25vw, 48px); padding-block: clamp(20px, 1.45vw, 54px);
+  border-top: 1px solid var(--line); min-width: 0;
+}
+.recognition-entry:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+.recognition-entry h4 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 1.75vw, 4.2rem);
+  line-height: 1.08; color: var(--white); text-transform: uppercase; margin: 0 0 .35em;
+  overflow-wrap: anywhere;
+}
+#recognition .recognition-entry .eyebrow { letter-spacing: .045em; font-size: clamp(.7rem, .72vw, 1.5rem) !important; color: var(--cyan); }
+.recognition-entry > div:last-child > p { color: var(--muted); font-size: var(--reading-body, 1rem); line-height: 1.5; }
+.recognition-source { display: inline-flex; align-items: center; gap: .35em; color: var(--violet); font-size: var(--reading-label, .875rem); font-weight: 600; text-transform: uppercase; margin-top: .7em; min-height: 30px; }
+.recognition-source:hover { text-decoration: underline; }
+@media (max-width: 1050px) and (min-width: 701px) {
+  .recognition-entry { grid-template-columns: 1fr; gap: .5rem; }
+}
+@media (max-width: 700px) {
+  #recognition .section-heading h2 { font-size: clamp(3rem, 13vw, 6.2rem); }
+  html[lang=pt-BR] #recognition .section-heading h2 { font-size: clamp(2.4rem, 10.7vw, 5.2rem); }
+  .recognition-feature-grid, .recognition-mentions { grid-template-columns: minmax(0, 1fr); }
+  .recognition-entry { grid-template-columns: 1fr; gap: .65rem; padding-block: 1.2rem; }
+  .recognition-entry:nth-last-child(2) { border-bottom: 0; }
+  .recognition-feature h3 { font-size: clamp(1.85rem, 7vw, 2.75rem); }
+  .recognition-feature-footer a { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recognition-feature-footer a { transition: none; }
+}

@@ -89,10 +89,9 @@ for (const page of pages) test(`${page}: all authored static text has Portuguese
 test('portfolio data is fully translated while names, art and destinations remain unchanged', () => {
   const translated = localizeContent(content, 'pt-BR');
   assert.deepEqual(translated.socials, content.socials);
-  const text = [...content.about, ...content.folders.map(x => x.type), ...content.stats.flatMap(x => x.slice(0, 2)), ...content.collabs.map(x => x[0]), ...content.wins.flatMap(x => [x.label, x.text]), ...content.faqs.flatMap(x => [x.question, x.answer]), ...content.media.flatMap(([title, items]) => [title, ...items])];
+  const text = [...content.about, ...content.folders.map(x => x.type), ...content.stats.flatMap(x => x.slice(0, 2)), ...content.collabs.map(x => x[0]), ...content.faqs.flatMap(x => [x.question, x.answer]), ...content.media.flatMap(([title, items]) => [title, ...items])];
   for (const value of text) assert.ok(Object.hasOwn(portuguese, value), value);
   translated.folders.forEach((folder, i) => {assert.equal(folder.title, content.folders[i].title);assert.deepEqual(folder.images, content.folders[i].images);});
-  translated.wins.forEach((win, i) => assert.equal(win.title, content.wins[i].title));
   assert.deepEqual(localizeContent(content, 'en'), content);
 });
 
@@ -261,6 +260,27 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(typeof advance, 'function');
     onVisibility([{intersectionRatio: 0}]);
     assert.equal(advance, undefined);
+  });
+
+  test(`${lang}: featured recognition has two real artwork cards, three evidence links and four studio notes`, () => {
+    const {document} = pageContext('index.html', lang);
+    const section = document.querySelector('#recognition');
+    const cards = [...section.querySelectorAll('.recognition-feature')];
+    assert.equal(cards.length, 2);
+    assert.deepEqual(cards.map(card => card.querySelector('img').getAttribute('src')), ['/images/recognition/gears-of-war-e-day.webp', '/images/recognition/phantom-blade-zero.webp']);
+    assert.equal(section.querySelectorAll('.recognition-entry').length, 4);
+    assert.deepEqual([...section.querySelectorAll('a')].map(link => link.href), [
+      'https://www.gamersky.com/news/202611/2243536.shtml',
+      'https://www.ali213.net/news/html/2026-11/1053383.html',
+      'https://x.com/dannysimass/status/2136910039390486762'
+    ]);
+    for (const a of section.querySelectorAll('a')) {
+      assert.equal(a.target, '_blank');
+      assert.match(a.rel, /noopener/);
+    }
+    assert.equal(section.querySelector('h2').textContent.replace(/\s+/g, ' '), lang === 'pt-BR' ? 'IMPRENSA ERECONHECIMENTO.' : 'PRESS &RECOGNITION.');
+    assert.ok(!section.textContent.includes('Razer'));
+    assert.ok(!section.textContent.includes('S-GAME'));
   });
 
   test(`${lang}: the homepage links to consulting directly after collaborations`, () => {
