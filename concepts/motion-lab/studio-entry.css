@@ -96,6 +96,8 @@
   .studio-surface { min-height: calc(106 * var(--hero-unit)); }
   .hero-studios-title { font-size: calc(44 * var(--hero-unit)); }
   .hero-studios-detail { font-size: calc(11 * var(--hero-unit)); }
+  .hero-studios::before { transform: translate(calc(10 * var(--hero-unit)), calc(10 * var(--hero-unit))) rotate(3deg); }
+  .hero-studios:hover::before, .hero-studios:focus-visible::before { transform: translate(calc(14 * var(--hero-unit)), calc(13 * var(--hero-unit))) rotate(5deg); }
 }
 @media(max-width:700px), (min-width:701px) and (max-aspect-ratio:4/5) {
   .intro .hero-bottom { max-width: 100%; }
@@ -134,4 +136,8 @@
 @media(max-width:350px) and (max-height:700px) {
   .intro .hero-bottom { margin-top: 6px; }
   .intro .hero-bottom p { margin-bottom: 6px; }
+}
+@media (min-width:701px) and (max-aspect-ratio:4/5) {
+  .hero-studios::before { transform: translate(calc(7 * var(--portrait-unit)), calc(7 * var(--portrait-unit))) rotate(3deg); }
+  .hero-studios:hover::before, .hero-studios:focus-visible::before { transform: translate(calc(10 * var(--portrait-unit)), calc(10 * var(--portrait-unit))) rotate(5deg); }
 }
