@@ -586,5 +586,8 @@ export default {
   "GLOBAL REACH": "ALCANCE GLOBAL",
   "Top countries.": "Principais países.",
   "Source: Beacons media kit. Follower totals may include self-reported platforms; rounded figures are as published.": "Fonte: mídia kit do Beacons. O total de seguidores pode incluir plataformas com dados informados pelo criador; os valores arredondados são os publicados.",
-  "Verify source": "Verificar fonte"
+  "Verify source": "Verificar fonte",
+  "Partner Program": "Programa de parceiros",
+  "Creator Collective": "Coletivo de criadores",
+  "Creator Platform": "Plataforma para criadores"
 };

@@ -602,6 +602,11 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(document.querySelector('.menu-text').textContent, translate('Selected work', {}, lang));
     assert.equal(document.querySelectorAll('.language-switch').length, 2);
     assert.equal(document.querySelector('.faq-list summary').firstChild.textContent, translate(content.faqs[0].question, {}, lang));
+    assert.equal(document.querySelectorAll('#collabs .partner-group').length,4);
+    assert.equal(document.querySelectorAll('#collabs .partner-tile img').length,18);
+    assert.equal(document.querySelectorAll('#collabs .partner-filters').length,0);
+    assert.ok(document.querySelector('#collabs img[alt="NothingProjector"]'));
+    assert.ok(document.querySelector('#collabs img[alt="IO Interactive Partner Program"]'));
     document.querySelector('.piece').dispatchEvent(new window.Event('click'));
     assert.equal(document.querySelector('#collection-title').textContent, content.folders[0].title);
     assert.match(document.querySelector('#collection-meta').textContent, lang === 'pt-BR' ? /imagens/ : /images/);
