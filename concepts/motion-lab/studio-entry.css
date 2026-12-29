@@ -1,0 +1,74 @@
+/* Preserve the animated hero and primary Explore control. Add a direct,
+   lower-weight studio destination beside it without changing the artwork. */
+.intro .hero-bottom {
+  max-width: min(100%, 920px);
+  gap: clamp(18px, 2vw, 38px);
+  align-items: center;
+}
+.intro .hero-bottom p { flex: 0 1 245px; min-width: 0; }
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2vw, 36px);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.intro .hero-actions .hero-explore {
+  width: clamp(215px, 21vw, 320px);
+  flex: 0 0 auto;
+  margin: 0;
+}
+.intro .hero-actions .explore-surface { padding-inline: clamp(16px, 1.5vw, 27px); }
+.intro .hero-actions .explore-title { font-size: clamp(42px, 3.8vw, 68px); }
+.intro .hero-actions .explore-title svg { width: clamp(28px, 3vw, 40px); height: auto; }
+.hero-studios {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  gap: .32em; flex: 0 0 auto; min-height: 76px; min-width: clamp(164px, 14vw, 238px);
+  padding: .85em 1.05em; border: 1px solid var(--violet);
+  color: var(--violet); background: #10121bdf; pointer-events: auto;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.hero-studios-title { display: flex; align-items: center; justify-content: space-between; gap: .7em; font-size: clamp(1.15rem, 1.35vw, 1.75rem); line-height: 1.2; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.hero-studios-detail { display: block; color: #c7b9f7; font-size: clamp(.75rem, .8vw, 1rem); line-height: 1.25; }
+.hero-studios:hover, .hero-studios:focus-visible { background: #1c1630; box-shadow: 0 0 27px #a78bfa24; }
+@media(min-width:701px) and (max-width:1000px) {
+  .intro .hero-bottom { flex-wrap: wrap; gap: 16px; max-width: 620px; }
+  .intro .hero-bottom p { flex-basis: 100%; max-width: 420px; }
+}
+@media(min-width:1921px) and (min-height:741px) {
+  .intro .hero-bottom { max-width: calc(960 * var(--hero-unit)); gap: calc(28 * var(--hero-unit)); }
+  .intro .hero-bottom p { flex-basis: calc(245 * var(--hero-unit)); }
+  .intro .hero-actions { gap: calc(24 * var(--hero-unit)); }
+  .intro .hero-actions .hero-explore { width: calc(290 * var(--hero-unit)); }
+  .intro .hero-actions .explore-title { font-size: calc(64 * var(--hero-unit)); }
+  .hero-studios { min-width: calc(218 * var(--hero-unit)); min-height: calc(76 * var(--hero-unit)); }
+}
+@media(max-width:700px), (min-width:701px) and (max-aspect-ratio:4/5) {
+  .intro .hero-bottom { max-width: 100%; }
+  .intro .hero-bottom p { margin-bottom: 20px; }
+  .intro .hero-actions { display: flex; flex-wrap: wrap; gap: 17px; align-items: center; }
+  .intro .hero-actions .hero-explore { width: clamp(155px, 43vw, 255px); }
+  .intro .hero-actions .explore-surface { padding: 10px 15px; }
+  .intro .hero-actions .explore-title { font-size: clamp(32px, 9vw, 48px); gap: 7px; margin: 3px 0 5px; }
+  .intro .hero-actions .explore-title svg { width: clamp(19px, 5vw, 30px); }
+  .intro .hero-actions .explore-eyebrow, .intro .hero-actions .explore-detail { font-size: clamp(8px, 2.3vw, 11px); letter-spacing: .065em; }
+  .hero-studios { min-width: 0; min-height: 60px; padding: 10px 11px; }
+  .hero-studios-title { font-size: clamp(.95rem, 4vw, 1.25rem); gap: .35em; }
+  .hero-studios-detail { font-size: clamp(.65rem, 2.7vw, .85rem); }
+}
+@media (max-width: 400px) {
+  .intro .hero-actions { gap: 14px; flex-wrap: nowrap; }
+  .intro .hero-bottom { margin-top: 16px; }
+  .intro .hero-bottom p { margin-bottom: 15px; }
+  .hero-studios { min-width: 0; max-width: 47%; }
+  .hero-studios-title { white-space: normal; }
+}
+@media(prefers-reduced-motion:reduce) { .hero-studios { transition: none; } }
+@media (max-width: 350px) {
+  .intro .hero-actions { gap: 10px; }
+  .intro .hero-actions .hero-explore { width: 46%; }
+  .intro .hero-actions .explore-surface { padding-inline: 10px; }
+  .intro .hero-actions .explore-title { font-size: 27px; }
+  .hero-studios-title { font-size: .85rem; }
+  .hero-studios-detail { font-size: .62rem; }
+}

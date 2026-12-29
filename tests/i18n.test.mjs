@@ -12,7 +12,7 @@ import {languageKey, languageUrl, normalizeLanguage, resolveLanguage, translate,
 
 const root = new URL('../concepts/motion-lab/', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
-const pages = ['index.html', 'wallpapers/index.html', 'photomodes/index.html', 'photo-mode-consulting/index.html'];
+const pages = ['index.html', 'wallpapers/index.html', 'photomodes/index.html', 'photo-mode-consulting/index.html', 'case-studies/gears-of-war-e-day/index.html'];
 const unchanged = new Set(['DANNY', 'SIMAS', 'SIMAS.', 'DANNY SIMAS', 'Danny Simas', 'Menu', 'CLAIR OBSCUR: EXPEDITION 33', '@dannysimas', 'EXODUS', 'Phantom Blade Zero']);
 
 test('explicit language wins; saved choice and disabled storage have predictable fallbacks', () => {
@@ -269,20 +269,41 @@ for (const lang of ['en', 'pt-BR']) {
     assert.equal(cards.length, 2);
     assert.deepEqual(cards.map(card => card.querySelector('img').getAttribute('src')), ['/images/recognition/gears-of-war-e-day.webp', '/images/recognition/phantom-blade-zero.webp']);
     assert.equal(section.querySelectorAll('.recognition-entry').length, 4);
-    assert.deepEqual([...section.querySelectorAll('a')].map(link => link.href), [
+    assert.deepEqual([...section.querySelectorAll('a[target="_blank"]')].map(link => link.href), [
       'https://x.com/GearsofWar/status/2119876369844961421',
       'https://www.gamersky.com/news/202611/2243536.shtml',
       'https://www.ali213.net/news/html/2026-11/1053383.html',
       'https://x.com/dannysimass/status/2136910039390486762',
       'https://www.halowaypoint.com/news/spotlight-august-7-2026'
     ]);
-    for (const a of section.querySelectorAll('a')) {
+    for (const a of section.querySelectorAll('a[target="_blank"]')) {
       assert.equal(a.target, '_blank');
       assert.match(a.rel, /noopener/);
     }
     assert.equal(section.querySelector('h2').textContent.replace(/\s+/g, ' '), lang === 'pt-BR' ? 'IMPRENSA ERECONHECIMENTO.' : 'PRESS &RECOGNITION.');
     assert.ok(!section.textContent.includes('Razer'));
     assert.ok(!section.textContent.includes('S-GAME'));
+  });
+
+  test(`${lang}: studio hero shortcut, case study and editorial press links remain accessible`, () => {
+    const {document: home} = pageContext('index.html', lang, {storageBlocked: true});
+    const shortcut = home.querySelector('.hero-actions .hero-studios');
+    assert.equal(shortcut.href, `https://dannysimas.com/photo-mode-consulting/?lang=${lang}`);
+    assert.equal(home.querySelector('.hero-actions .hero-explore').hasAttribute('data-open-menu'), true);
+    const caseLink = home.querySelector('.recognition-commission a[href*="case-studies"]');
+    assert.equal(caseLink.href, `https://dannysimas.com/case-studies/gears-of-war-e-day/?lang=${lang}`);
+    const {document: consulting} = pageContext('photo-mode-consulting/index.html', lang, {storageBlocked: true});
+    const press = consulting.querySelector('.studio-press');
+    assert.equal(press.nextElementSibling.id, 'prototypes');
+    assert.deepEqual([...press.querySelectorAll('a')].map(a => a.href), [
+      'https://www.gamersky.com/news/202611/2243536.shtml', 'https://www.ali213.net/news/html/2026-11/1053383.html'
+    ]);
+    assert.ok([...press.querySelectorAll('a')].every(a => a.target === '_blank' && a.rel.includes('noopener')));
+    const {document: study} = pageContext('case-studies/gears-of-war-e-day/index.html', lang, {storageBlocked: true});
+    assert.equal(study.querySelector('.case-back').href, `https://dannysimas.com/?lang=${lang}#recognition`);
+    assert.deepEqual([...study.querySelectorAll('.case-links a[target="_blank"]')].map(a => a.href), ['https://x.com/GearsofWar/status/2119876369844961421', 'https://www.instagram.com/p/DfiFovSPjoo/']);
+    assert.equal(study.querySelector('.case-art img').getAttribute('src'), '/images/recognition/gears-of-war-e-day.webp');
+    assert.equal(study.querySelector('.case-links a[href*="#contact"]').href, `https://dannysimas.com/?lang=${lang}#contact`);
   });
 
   test(`${lang}: the homepage links to consulting directly after collaborations`, () => {
