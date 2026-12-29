@@ -57,13 +57,19 @@ body.reduced .statement h2 span:nth-last-child(-n+2){color:var(--violet);-webkit
 .work-foot{justify-content:space-between;letter-spacing:0}
 .work-foot>span{white-space:nowrap}
 .work-foot .track-progress{flex:0 1 200px;margin-left:auto}
-.archive-footer#wallpaper-downloads{display:flex;justify-content:space-between;align-items:center;gap:clamp(20px,3vw,72px);margin:0 6vw 36px;padding:10px 0 0}
+.archive-footer#wallpaper-downloads{display:flex;justify-content:space-between;align-items:center;gap:clamp(20px,3vw,72px);margin:0 6vw clamp(36px,2.4vw,90px);padding:18px 0 12px}
 .archive-footer .archive-note{padding:0;margin:0;max-width:950px;min-width:0;font-size:.875rem;line-height:1.7;color:#969dae}
-.archive-vault{flex:0 0 auto;text-align:right}
-.archive-vault>.eyebrow{font-size:clamp(.66rem,.68vw,1.35rem)!important;letter-spacing:.14em;color:var(--muted)}
-.archive-vault-link{display:inline-flex;align-items:center;justify-content:flex-end;gap:.6em;min-height:44px;font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.55rem,2vw,4rem);font-weight:700;line-height:1.1;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid #67e8f950;padding:.15em 0 .21em;transition:border-color .2s}
-.archive-vault-link svg{width:.8em;height:.8em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.archive-vault-link:hover{border-bottom-color:var(--cyan)}
+/* Match the hero's angled, two-layer poster buttons on a smaller scale. */
+.archive-vault{position:relative;isolation:isolate;flex:0 0 auto;max-width:100%;padding:clamp(10px,.75vw,26px) clamp(18px,1.18vw,44px) clamp(10px,.85vw,30px);margin:0 14px 12px 0;text-align:left;transform:rotate(-4deg);color:#080b10;transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.archive-vault::before,.archive-vault::after{content:'';position:absolute;inset:0;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.archive-vault::before{z-index:-2;background:var(--violet);transform:translate(clamp(7px,.68vw,24px),clamp(8px,.7vw,24px)) rotate(3deg);transition:transform .35s}
+.archive-vault::after{z-index:-1;background:var(--cyan)}
+#wallpaper-downloads .archive-vault>.eyebrow{font-size:clamp(.65rem,.68vw,1.3rem)!important;letter-spacing:.12em;color:#142730;font-weight:700;padding-inline-start:.3em;line-height:1.2}
+.archive-vault-link{display:flex;align-items:center;justify-content:space-between;gap:.45em;min-height:44px;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-size:clamp(1.8rem,2.15vw,4rem);font-weight:700;letter-spacing:-.02em;line-height:1;text-transform:uppercase;color:#080b10;white-space:nowrap}
+.archive-vault-link::after{content:'';position:absolute;inset:0;z-index:1}
+.archive-vault-link svg{width:.9em;height:.9em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:butt;stroke-linejoin:miter;transition:transform .25s;translate:0 .03em}
+.archive-vault:hover,.archive-vault:focus-within{transform:rotate(-2deg) translateY(-3px)}
+.archive-vault:hover::before,.archive-vault:focus-within::before{transform:translate(clamp(9px,.75vw,28px),clamp(10px,.8vw,28px)) rotate(4deg)}
 .archive-vault-link:hover svg{transform:translate(2px,-2px)}
-@media(max-width:700px){.work-foot .track-progress{flex-basis:64px;min-width:35px}.archive-footer#wallpaper-downloads{margin:0 7vw 28px;padding:6px 0 0;align-items:flex-start;flex-direction:column;gap:14px}.archive-vault{text-align:left}.archive-vault-link{justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){.archive-vault-link,.archive-vault-link svg{transition:none}.archive-vault-link:hover svg{transform:none}}
+@media(max-width:700px){.work-foot .track-progress{flex-basis:64px;min-width:35px}.archive-footer#wallpaper-downloads{margin:0 7vw 30px;padding:6px 0 12px;align-items:flex-start;flex-direction:column;gap:22px}.archive-vault{margin-left:4px;padding:10px 16px 12px}.archive-vault-link{font-size:clamp(1.65rem,6.5vw,2.2rem);gap:.35em}.archive-vault::before{transform:translate(8px,8px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.archive-vault,.archive-vault::before,.archive-vault-link svg{transition:none}.archive-vault:hover,.archive-vault:focus-within{transform:rotate(-4deg)}.archive-vault-link:hover svg{transform:none}}
