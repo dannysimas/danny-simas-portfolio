@@ -51,3 +51,13 @@ body.reduced .grid-mode .track{height:auto}body.reduced .grid-mode .art-image{he
   .solid-link.signature-cta:hover,.solid-link.signature-cta:focus-visible { transform: rotate(-4deg); }
   .solid-link.signature-cta:hover .signature-arrow,.solid-link.signature-cta:focus-visible .signature-arrow { transform: none; }
 }
+
+
+/* A fine outline follows the actual slanted face, not its rectangular bounds.
+   The non-scaling stroke leaves an even ~1.5px inner edge after clipping. */
+:root {
+  --poster-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='4,0 100,0 96,100 0,100' fill='none' stroke='%23a78bfa' stroke-width='3' vector-effect='non-scaling-stroke' stroke-linejoin='miter'/%3E%3C/svg%3E");
+}
+.solid-link.signature-cta::after,.solid-link.signature-cta:hover::after {
+  background-image: var(--poster-outline); background-size: 100% 100%; background-repeat: no-repeat;
+}

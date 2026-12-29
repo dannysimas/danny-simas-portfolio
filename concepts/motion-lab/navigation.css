@@ -103,3 +103,9 @@ header #menu-toggle:focus-visible{clip-path:none}
 
 @media(min-width:701px) and (max-height:740px){.hero-copy{top:20%}.hero-copy h1{font-size:min(12.8vw,22svh)}}
 @media(min-width:701px) and (max-height:650px){.hero-bottom{margin-top:12px}.explore-surface{padding-block:8px}.explore-title{font-size:44px}}
+
+
+/* Shared violet edge on the cyan Explore face, including its hover state. */
+.explore-surface,.hero-explore:hover .explore-surface {
+  background-image: var(--poster-outline); background-size: 100% 100%; background-repeat: no-repeat;
+}
