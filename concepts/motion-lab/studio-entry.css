@@ -23,7 +23,8 @@
 .intro .hero-actions .explore-title svg {
   /* Scale with the responsive title, including 4K and portrait monitors. */
   width: .84em; height: .84em;
-  stroke-width: 4; translate: 0 .07em; transform-origin: center;
+  stroke-width: 4; stroke-linecap: butt; stroke-linejoin: miter;
+  translate: 0 .07em; transform-origin: center;
 }
 .hero-studios {
   position: relative; isolation: isolate; pointer-events: auto;
