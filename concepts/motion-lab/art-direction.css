@@ -57,13 +57,13 @@ body.reduced .statement h2 span:nth-last-child(-n+2){color:var(--violet);-webkit
 .work-foot{justify-content:space-between;letter-spacing:0}
 .work-foot>span{white-space:nowrap}
 .work-foot .track-progress{flex:0 1 200px;margin-left:auto}
-.archive-footer{display:flex;justify-content:space-between;align-items:center;gap:clamp(20px,3vw,72px);margin:0 6vw 36px;padding-top:10px}
-.archive-note{max-width:950px;min-width:0;font-size:.875rem;line-height:1.7;color:#969dae}
+.archive-footer#wallpaper-downloads{display:flex;justify-content:space-between;align-items:center;gap:clamp(20px,3vw,72px);margin:0 6vw 36px;padding:10px 0 0}
+.archive-footer .archive-note{padding:0;margin:0;max-width:950px;min-width:0;font-size:.875rem;line-height:1.7;color:#969dae}
 .archive-vault{flex:0 0 auto;text-align:right}
 .archive-vault>.eyebrow{font-size:clamp(.66rem,.68vw,1.35rem)!important;letter-spacing:.14em;color:var(--muted)}
 .archive-vault-link{display:inline-flex;align-items:center;justify-content:flex-end;gap:.6em;min-height:44px;font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.55rem,2vw,4rem);font-weight:700;line-height:1.1;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid #67e8f950;padding:.15em 0 .21em;transition:border-color .2s}
 .archive-vault-link svg{width:.8em;height:.8em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .archive-vault-link:hover{border-bottom-color:var(--cyan)}
 .archive-vault-link:hover svg{transform:translate(2px,-2px)}
-@media(max-width:700px){.work-foot .track-progress{flex-basis:64px;min-width:35px}.archive-footer{margin:0 7vw 28px;padding-top:6px;align-items:flex-start;flex-direction:column;gap:14px}.archive-vault{text-align:left}.archive-vault-link{justify-content:flex-start}}
+@media(max-width:700px){.work-foot .track-progress{flex-basis:64px;min-width:35px}.archive-footer#wallpaper-downloads{margin:0 7vw 28px;padding:6px 0 0;align-items:flex-start;flex-direction:column;gap:14px}.archive-vault{text-align:left}.archive-vault-link{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.archive-vault-link,.archive-vault-link svg{transition:none}.archive-vault-link:hover svg{transform:none}}
