@@ -604,6 +604,10 @@ for (const lang of ['en', 'pt-BR']) {
     // main.js declares its own content binding from the localized source.
     run('main.js');
     assert.equal(document.querySelector('.menu-text').textContent, translate('Selected work', {}, lang));
+    const vaultLink = document.querySelector('.archive-footer .archive-vault-link');
+    assert.equal(vaultLink.getAttribute('href'), './wallpapers/');
+    assert.equal(vaultLink.textContent.trim(), translate('Wallpaper Vault', {}, lang));
+    assert.equal(document.querySelectorAll('.wallpaper-callout').length, 0);
     assert.equal(document.querySelectorAll('.language-switch').length, 2);
     assert.equal(document.querySelector('.faq-list summary').firstChild.textContent, translate(content.faqs[0].question, {}, lang));
     assert.equal(document.querySelectorAll('#collabs .partner-group').length,4);
