@@ -453,38 +453,6 @@ export default {
       "M4 7h16v12H4V7Z M9 7V5h6v2 M8 12h8 M8 15h5 M17 15l1 1 2-3"
     ]
   ],
-  "wins": [
-    {
-      "label": "Platform Feature",
-      "title": "PlayStation Deutschland",
-      "text": "Featured and shared my cinematic gaming work with credit across official PlayStation social channels."
-    },
-    {
-      "label": "Studio Recognition",
-      "title": "Santa Monica Studio",
-      "text": "Shared my God of War creative work through official studio channels."
-    },
-    {
-      "label": "Official Channel Recognition",
-      "title": "Halo",
-      "text": "My Halo imagery was reposted by the official Halo social account."
-    },
-    {
-      "label": "Selected Creative Work",
-      "title": "CD PROJEKT RED",
-      "text": "Selected my Witcher imagery for use in official community and event-related content."
-    },
-    {
-      "label": "Brand Partnership",
-      "title": "Razer",
-      "text": "Created gaming hardware content through a gifted creator partnership."
-    },
-    {
-      "label": "Paid Commission",
-      "title": "Gears of War: E-Day",
-      "text": "Paid commission celebrating the Gears of War 20th anniversary."
-    }
-  ],
   "faqs": [
     {
       "question": "Can I download your images?",

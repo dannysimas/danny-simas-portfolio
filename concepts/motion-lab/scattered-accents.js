@@ -46,7 +46,7 @@ export function setupScatteredAccents() {
       addRect(element.getBoundingClientRect(), element);
     }
     // Keep the small crosses off the rules that divide rows and columns, too.
-    for (const element of region.querySelectorAll('.stats-grid,.stat,.partner-group,.recognition-row,.instagram-shell,.faq-list,.faq-list details,.photomode-library-heading,.photomode-terms-grid > *')) {
+    for (const element of region.querySelectorAll('.stats-grid,.stat,.partner-group,.recognition-row,.recognition-feature,.recognition-entry,.instagram-shell,.faq-list,.faq-list details,.photomode-library-heading,.photomode-terms-grid > *')) {
       const rect = element.getBoundingClientRect(), style = getComputedStyle(element);
       const top = parseFloat(style.borderTopWidth), bottom = parseFloat(style.borderBottomWidth);
       const right = parseFloat(style.borderRightWidth), left = parseFloat(style.borderLeftWidth);

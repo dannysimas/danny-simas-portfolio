@@ -39,7 +39,6 @@ export function localizeContent(content, language) {
     about: content.about.map(t),
     collabs: content.collabs.map(([label, names]) => [t(label), names]),
     stats: content.stats.map(([value, label, icon]) => [t(value), t(label), icon]),
-    wins: content.wins.map(win => ({...win, label: t(win.label), text: t(win.text)})),
     faqs: content.faqs.map(({question, answer}) => ({question: t(question), answer: t(answer)})),
     media: content.media.map(([title, items]) => [t(title), items.map(t)])
   };
