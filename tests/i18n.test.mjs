@@ -604,11 +604,8 @@ for (const lang of ['en', 'pt-BR']) {
     // main.js declares its own content binding from the localized source.
     run('main.js');
     assert.equal(document.querySelector('.menu-text').textContent, translate('Selected work', {}, lang));
-    const vaultLink = document.querySelector('.archive-footer .archive-vault-link');
-    const vaultUrl = new URL(vaultLink.getAttribute('href'), 'https://dannysimas.com/');
-    assert.equal(vaultUrl.pathname, '/wallpapers/');
-    assert.equal(vaultUrl.searchParams.get('lang'), lang);
-    assert.equal(vaultLink.textContent.trim(), translate('Wallpaper Vault', {}, lang));
+    assert.equal(document.querySelectorAll('.archive-footer a').length, 0);
+    assert.ok(document.querySelector('.archive-footer .archive-note'));
     assert.equal(document.querySelectorAll('.wallpaper-callout').length, 0);
     assert.equal(document.querySelectorAll('.language-switch').length, 2);
     assert.equal(document.querySelector('.faq-list summary').firstChild.textContent, translate(content.faqs[0].question, {}, lang));
