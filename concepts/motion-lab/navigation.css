@@ -143,3 +143,23 @@ header > .brand:focus-visible::after{animation:brand-play-pulse .72s cubic-bezie
 }
 @media(prefers-reduced-motion:reduce){header > .brand::after{animation:none!important}}
 body.reduced header > .brand::after{animation:none!important}
+
+
+/* The footer uses the exact same scalable wordmark as the header. */
+.site-footer .footer-wordmark{
+  position:relative;display:block;width:clamp(300px,40vw,1600px);
+  max-width:100%;min-width:0;line-height:0;flex:0 1 auto;
+}
+.site-footer .footer-wordmark img{display:block;width:100%;height:auto}
+.site-footer .footer-wordmark::after{
+  content:'';position:absolute;left:62.7313%;top:19.2434%;width:4.7407%;
+  aspect-ratio:1;border:clamp(1.5px,.14vw,3px) solid var(--cyan);border-radius:50%;
+  transform:translate(-50%,-50%) scale(.95);opacity:0;pointer-events:none;
+}
+@media(max-width:700px){.site-footer .footer-wordmark{width:min(100%,76vw)}}
+@media(hover:hover) and (pointer:fine){
+  .site-footer .footer-wordmark:hover::after{animation:brand-play-pulse .72s cubic-bezier(.16,1,.3,1) 1}
+}
+.site-footer .footer-wordmark:focus-visible::after{animation:brand-play-pulse .72s cubic-bezier(.16,1,.3,1) 1}
+@media(prefers-reduced-motion:reduce){.site-footer .footer-wordmark::after{animation:none!important}}
+body.reduced .site-footer .footer-wordmark::after{animation:none!important}
