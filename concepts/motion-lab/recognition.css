@@ -236,3 +236,19 @@
   .talent-footer a { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .talent-footer a { transition: none; } }
+
+/* Three equally weighted editorial cards at desktop widths; preserve the original
+   two-card row on tablets and let the third use a wide, side-by-side layout. */
+@media (min-width: 1151px) {
+  .recognition-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 701px) and (max-width: 1150px) {
+  .recognition-feature-grid .recognition-gamegpu {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .recognition-gamegpu .recognition-art { aspect-ratio: auto; min-height: 100%; }
+  .recognition-gamegpu .recognition-art img { position: absolute; inset: 0; object-position: 60% center; }
+}
