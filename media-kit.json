@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "totalFollowers": 82900,
   "instagramFollowers": 70900,
-  "accountsReached": 3400000,
+  "accountsReached": 3300000,
   "engagementRate": 7.7,
-  "accountsEngaged": 440500,
-  "impressions": 3600000,
+  "accountsEngaged": 430100,
+  "impressions": 3700000,
   "topAge": "25–34",
   "topAgeShare": 51.6,
   "maleShare": 84.3,
@@ -26,7 +26,7 @@
     },
     {
       "code": "MX",
-      "share": 5.5
+      "share": 5.6
     },
     {
       "code": "IT",
